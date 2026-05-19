@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중등 독해 연습 자료 Vol. 1 — Phillips Leaders Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --gold: #c9a227;
+    --gold-light: #f0d97a;
+    --cream: #faf7f0;
+    --warm-white: #fffef9;
+    --mid-gray: #5a6475;
+    --light-gray: #e8e4d9;
+    --accent-blue: #2563a8;
+    --accent-teal: #0e7490;
+    --text-dark: #1a1a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.8;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0f1f3d 0%, #1a3560 45%, #0a2952 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 40%, rgba(201,162,39,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 75% 70%, rgba(14,116,144,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 60% 20%, rgba(201,162,39,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 90% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, rgba(201,162,39,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 75%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  }
+
+  .cover-badge {
+    position: relative;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 28px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+    animation: fadeSlideDown 0.8s ease both;
+  }
+
+  .cover-vol {
+    position: relative;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(72px, 14vw, 140px);
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(201,162,39,0.4);
+    line-height: 1;
+    margin-bottom: 8px;
+    animation: fadeSlideDown 0.9s 0.1s ease both;
+    user-select: none;
+  }
+
+  .cover-title-ko {
+    position: relative;
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    animation: fadeSlideDown 1s 0.2s ease both;
+  }
+
+  .cover-title-ko span {
+    color: var(--gold-light);
+  }
+
+  .cover-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    animation: fadeSlideDown 1s 0.3s ease both;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: expandWidth 1s 0.5s ease both;
+  }
+
+  .cover-school {
+    position: relative;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeSlideDown 1s 0.6s ease both;
+  }
+
+  .cover-date {
+    position: relative;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold);
+    margin-top: 16px;
+    animation: fadeSlideDown 1s 0.7s ease both;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  .section-header {
+    text-align: center;
+    padding: 80px 40px 60px;
+    background: var(--navy);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 100%);
+  }
+
+  .section-header h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    font-family: 'Lato', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* ── PASSAGE CARDS ── */
+  .passage-card {
+    background: var(--warm-white);
+    border-radius: 4px;
+    margin-bottom: 48px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(15,31,61,0.07), 0 1px 4px rgba(15,31,61,0.05);
+    transition: box-shadow 0.3s ease;
+    border-left: 4px solid var(--gold);
+  }
+
+  .passage-card:hover {
+    box-shadow: 0 8px 40px rgba(15,31,61,0.13), 0 2px 8px rgba(15,31,61,0.08);
+  }
+
+  .card-header {
+    background: var(--navy);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .card-title-block {
+    flex: 1;
+  }
+
+  .card-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2px;
+  }
+
+  .card-theme {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .card-body {
+    padding: 28px;
+  }
+
+  /* Korean text block */
+  .ko-text {
+    background: #f5f2ea;
+    border-radius: 3px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .ko-text p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    line-height: 2;
+    margin-bottom: 8px;
+  }
+
+  .ko-text p:last-child { margin-bottom: 0; }
+
+  /* English text block */
+  .en-text {
+    background: #eef4fb;
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--accent-blue);
+  }
+
+  .en-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .en-text p {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #2c3e60;
+  }
+
+  /* Vocabulary */
+  .vocab-section {
+    border-top: 1px solid var(--light-gray);
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+
+  .vocab-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+  }
+
+  .vocab-item {
+    background: #f0ece2;
+    border-radius: 3px;
+    padding: 8px 12px;
+  }
+
+  .vocab-word {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .vocab-def {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.5px;
+    color: var(--mid-gray);
+    line-height: 1.5;
+    margin-top: 2px;
+  }
+
+  /* Main idea box */
+  .main-idea {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3560 100%);
+    border-radius: 3px;
+    padding: 16px 22px;
+    margin-top: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .main-idea-icon {
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .main-idea-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .main-idea-text {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+  }
+
+  /* Reading log */
+  .reading-log {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--light-gray);
+  }
+
+  .log-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    color: var(--mid-gray);
+    letter-spacing: 1px;
+  }
+
+  .log-box span {
+    background: white;
+    border: 1px solid var(--light-gray);
+    border-radius: 2px;
+    padding: 3px 32px;
+    font-size: 11px;
+    color: #ccc;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandWidth {
+    from { width: 0; opacity: 0; }
+    to   { width: 80px; opacity: 1; }
+  }
+
+  /* ── BACK COVER ── */
+  .back-cover {
+    background: var(--navy);
+    padding: 80px 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .back-cover .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .back-cover p {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.9;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .container { padding: 40px 20px 80px; }
+    .card-body { padding: 20px; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .reading-log { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── COVER ── -->
+<div class="cover">
+  <div class="cover-stars"></div>
+  <div class="cover-badge">Phillips Leaders Academy</div>
+  <div class="cover-vol">Vol.1</div>
+  <h1 class="cover-title-ko">중등 <span>독해</span> 연습 자료</h1>
+  <p class="cover-subtitle">Middle School Reading Comprehension</p>
+  <div class="cover-divider"></div>
+  <p class="cover-school">Phillips Leaders Academy</p>
+  <p class="cover-date">07 October 2025</p>
+</div>
+
+<!-- ── SECTION HEADER ── -->
+<div class="section-header">
+  <h2>독해 지문 모음</h2>
+  <p>Reading Passages · Vol. 1</p>
+</div>
+
+<!-- ── PASSAGES ── -->
+<div class="container">
+
+  <!-- 01 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">이기심 없는 시각 · Unselfish Eyes</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>우리가 어떤 일을 시작할 때 "이 일로부터 내가 무엇을 얻을 수 있을까?"라고 묻는다면, 단순한 문제도 초점을 잃고 해결이 늦어질 것이다.</p>
+        <p>심지어 간단한 문제라도, 그것에 우리의 개인적인 욕망이 영향을 미치면 다루기 매우 어려워질 수 있다.</p>
+        <p>따라서 우리는 사물을 있는 그대로 볼 수 있는 마음을 가지도록 노력해야 한다.</p>
+        <p>그렇게 하는 것이 우리를 곤란하게 만드는 것처럼 보여도, 우리는 사물을 있는 그대로 보는 것이 필요하다.</p>
+        <p>우리가 이기심 없는 눈으로 사물을 보기 시작할 때, 문제는 맑게 드러나고 단순한 해결책이 갑자기 떠오를 수도 있다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>If we start a task asking "What can I gain from this?" it will make a simple problem become out of focus and delay its solution. Even a simple problem can become very difficult to deal with if we let our personal desires influence it. Therefore, we should try to have a heart that can see things as they truly are. We need to see things as they are even when doing so seems to put us in trouble. When we start to see things with unselfish eyes, the problem may clear up and a simple solution might even suddenly appear to us.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">이기심</div><div class="vocab-def">자신의 이익이나 욕심만을 생각하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">욕망(욕구)</div><div class="vocab-def">어떤 것을 갖거나 이루고자 하는 강한 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">객관성</div><div class="vocab-def">사실에 근거해 판단하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">해결책</div><div class="vocab-def">문제를 해결하기 위한 방법이나 수단</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">이기심을 버리고 객관적인 시각으로 사물을 볼 때 문제를 더 쉽게 해결할 수 있다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">강점에 집중하라 · Focus on Strengths</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>개선과 혁신을 찾으려 할 때, 우리는 잘못된 점에 주의를 집중하는 경향이 있다.</p>
+        <p>일반적인 경영 회의에서 사람들은 잘 작동하지 않는 부분을 살펴보고, 문제를 바로잡기 위한 방법을 찾으려고 최선을 다한다.</p>
+        <p>그 과정에서 그들은 종종 서로를 비난하고, 논쟁하며, 부정적인 태도를 보이고, 좌절감을 느끼기도 한다.</p>
+        <p>하지만 우리가 부족한 점에 지나치게 집중하면, 새로운 가능성을 쉽게 놓칠 수 있다.</p>
+        <p>우리의 강점과 능력에 집중함으로써, 우리는 새로운 기회를 창출할 수 있다.</p>
+        <p>예를 들어, 목소리가 좋지만 춤을 못 춘다고 하자. 그렇다면 왜 모든 것을 다 잘하는 사람이 되려고 춤을 배우려 하겠는가?</p>
+        <p>분명히 춤 수업을 그만두고, 모든 노력을 훌륭한 가수가 되는 데 쏟는 것이 더 낫다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>In looking for improvements and innovations, we tend to focus our attention on what went wrong. In a typical management meeting, people look at what is not working and try their hardest to come up with ways to put things right. In the process they are often blaming, arguing, becoming negative and getting frustrated. However, if we concentrate too much on what we are poor at, we can easily miss new possibilities. By focusing on our strengths and capabilities, we can create new opportunities. Suppose you have a good voice but can't dance. Then why try to become an all-rounder? Surely it is better to quit the dancing lessons and put all our efforts into becoming a great singer.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">개선</div><div class="vocab-def">부족한 점을 더 나은 상태로 바꾸는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">혁신</div><div class="vocab-def">새로운 방법으로 더 나은 결과를 만드는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">강점</div><div class="vocab-def">자신이 잘하는 능력이나 장점</div></div>
+          <div class="vocab-item"><div class="vocab-word">좌절감</div><div class="vocab-def">목표가 이루어지지 않아 느끼는 실망감</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">자신의 부족한 점보다는 강점과 능력에 집중할 때, 새로운 기회를 발견하고 더 큰 성과를 얻을 수 있다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">03</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">여름방학과 독서 · Summer Reading</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>여러분의 아이들은 이번 여름을 어떻게 보낼까? 해변에서 모래성을 쌓으며 놀까? 여름 캠프에서 수영을 할까?</p>
+        <p>교육에 대해 공부하면서, 나는 여름 방학 동안 아이들의 IQ가 떨어진다는 사실에 놀랐다 — 학교에 가지 않고 뇌를 활용하지 않기 때문이다.</p>
+        <p>부모님이 아이들에게 책을 읽게 하는 경우에는 이러한 현상이 덜 나타난다.</p>
+        <p>하지만 다른 아이들은 여름 방학 동안 읽기 수준이 두 달이나 뒤처지기도 한다.</p>
+        <p>많은 연구가 중요한 교훈을 가리킨다: 이번 여름에는 아이들을 컴퓨터와 텔레비전에서 멀리하게 하고, 책을 읽도록 하라.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>How will your kids spend this summer? Building sand castles at the beach? Swimming at summer camp? While studying about education, I was surprised to learn that children drop in IQ each summer vacation—because they aren't in school or exercising their brains. This is less true of some students whose parents make them read books. But other kids fall two months behind in reading level each summer break. A mountain of research points to an important lesson: keep your kids away from the keyboard and the television this summer, and get them to read.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">IQ</div><div class="vocab-def">인간의 지능을 수치로 나타낸 지표</div></div>
+          <div class="vocab-item"><div class="vocab-word">학습 수준</div><div class="vocab-def">이해하고 수행할 수 있는 학습 능력 단계</div></div>
+          <div class="vocab-item"><div class="vocab-word">독서</div><div class="vocab-def">책을 읽으며 지식과 사고력을 기르는 활동</div></div>
+          <div class="vocab-item"><div class="vocab-word">교훈</div><div class="vocab-def">연구가 전달하는 중요한 배움이나 가르침</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">여름 방학 동안 아이들이 학습 수준을 유지하려면, TV나 컴퓨터 대신 책을 읽도록 해야 한다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">04</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">처칠과 연설 · Churchill's Speech</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>여러분은 공개 연설 경험이 있는가?</p>
+        <p>젊은 시절, 윈스턴 처칠은 연설문을 작성하고 외워서 암기했다.</p>
+        <p>그러던 어느 날, 영국 의회에서 암기한 연설을 하던 중, 그는 갑자기 머리가 하얘졌다. 당황하고, 굴욕감을 느꼈다!</p>
+        <p>그는 마지막 문장을 처음부터 다시 시작했다. 그리고 자리에 앉았다. 그날 이후, 처칠은 연설문을 외워서 말하는 것을 시도하지 않았다.</p>
+        <p>처칠처럼 연설문을 한 단어씩 외우면, 청중 앞에서 아마 잊어버리게 될 것이다.</p>
+        <p>왜일까? 그것이 마음에서 나오지 않고, 단지 기억에서 나오기 때문이다. 단어를 생각하는 것이 아니라, 아이디어를 생각해야 한다. 아이디어가 명확하면, 단어는 숨 쉬듯 자연스럽고 무의식적으로 나온다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>Do you have any experience in public speaking? As a young man, Winston Churchill wrote out and memorized his speeches. Then one day, while delivering a memorized talk before the British Parliament, he stopped dead in his mental tracks. His mind went blank. He was embarrassed, humiliated! He began his last sentence all over again. He sat down. From that day on, Churchill has never attempted to memorize a speech. If you memorize your talk word for word as Churchill did, you will probably forget it when you face your listeners. Why? Because it will not come from your heart, but from your memories. You should not be thinking of words; you should be thinking of ideas. If your idea is clear, the words come as naturally and unconsciously as the air you breathe.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">공개 연설</div><div class="vocab-def">많은 사람들 앞에서 생각을 말하는 활동</div></div>
+          <div class="vocab-item"><div class="vocab-word">암기</div><div class="vocab-def">글이나 내용을 외워서 기억하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">청중</div><div class="vocab-def">연설이나 발표를 듣는 사람들</div></div>
+          <div class="vocab-item"><div class="vocab-word">무의식적</div><div class="vocab-def">의식하지 않아도 일어나는 행동이나 과정</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">공개 연설에서는 단어를 외우기보다, 명확한 아이디어를 중심으로 말해야 자연스럽게 전달할 수 있다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">05</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">비만과 건강 · Obesity & Health</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>우리가 먹는 음식은 우리의 건강과 안녕에 영향을 준다.</p>
+        <p>하지만 음식을 너무 많이 먹으면, 남는 음식은 지방으로 변해 몸에 저장된다.</p>
+        <p>만약 규칙적으로 과식하면, 우리는 비만이 될 수 있다.</p>
+        <p>비만이란 몸에 지방이 너무 많은 상태를 말한다.</p>
+        <p>비만은 건강에 심각한 장기적 영향을 미치며, 미국에서 두 번째로 많은 사망 원인이다.</p>
+        <p>미국인 중 절반 이상이 과체중이며, 어린이 5명 중 1명 이상도 포함된다.</p>
+        <p>따라서 우리의 건강과 안녕을 위해 먹는 음식의 양을 조절하는 것이 매우 중요하다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>The foods we eat lead to our well-being. However, if we eat too much, the extra food turns to fat and is stored in our bodies. If we overeat regularly, we may become obese. Obesity refers to having too much fat in our body. It has many serious long-term influences on our health, and it is the second leading cause of death in the United States. More than half of Americans are overweight―including at least 1 in 5 children. Therefore, it is essential to control the amount of food we eat for our well-being.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">과식</div><div class="vocab-def">필요한 양보다 음식을 많이 먹는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">비만</div><div class="vocab-def">몸에 지방이 지나치게 많이 쌓인 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">과체중</div><div class="vocab-def">표준 체중보다 몸무게가 많이 나가는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">조절</div><div class="vocab-def">양이나 수준을 적절하게 관리하는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">건강을 유지하기 위해서는 과식을 피하고, 음식 섭취량을 적절히 조절해야 한다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">06</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">다이어트 목표 설정 · Diet Goals</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>사람들이 다이어트를 시작할 때 가장 큰 문제 중 하나는, 너무 큰 목표 때문에 동기 부여가 빠르게 떨어진다는 것이다.</p>
+        <p>너무 많은 것을 너무 빨리 시도하는 것은 아무 것도 하지 않는 것보다 더 나쁘다!</p>
+        <p>따라서 중간중간 작지만 구체적인 목표를 설정해야 한다.</p>
+        <p>만약 일주일에 5kg을 빼려고 한다면, 이 목표는 건강에도 맞지 않고 현실적이지 않다.</p>
+        <p>10kg을 빼겠다고 말하기보다는, 앞으로 몇 달 동안 주 3~4회 운동하겠다고 말할 수 있다.</p>
+        <p>최종 결과에 집중하기보다는, 목표를 달성하기 위해 바꿔야 할 행동에 집중하라.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>One of the biggest problems people encounter when starting a diet is that motivation rapidly decreases due to ambitious goals. Attempting to do too much too fast is worse than doing nothing at all! You should set small but specific goals along the way. If you are looking to lose 5kg in a week, this goal is just not healthy or realistic. Instead of saying you want to lose 10kg, you can say you will work out 3-4 days a week for the next several months. Instead of focusing on the end result, think about behavior you have to change to reach the goal.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">동기 부여</div><div class="vocab-def">어떤 행동을 하게 만드는 마음이나 의욕</div></div>
+          <div class="vocab-item"><div class="vocab-word">구체적 목표</div><div class="vocab-def">측정 가능하고 명확하게 정해진 목표</div></div>
+          <div class="vocab-item"><div class="vocab-word">현실적</div><div class="vocab-def">실제 상황에 맞고 가능성이 있는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">행동</div><div class="vocab-def">목표를 이루기 위해 실제로 하는 일</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">다이어트에서는 지나치게 큰 목표보다, 실현 가능한 작은 목표를 설정하고 행동을 조절하는 것이 중요하다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">07</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">모든 인연을 존중하라 · Respect Every Person</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>소중한 인연이 어디서 시작될지는 아무도 모른다.</p>
+        <p>만나는 사람이 친구나 친척을 통해 당신에게 도움이 될 수 있다.</p>
+        <p>따라서 회의나 파티에서 누군가와 대화할 때는, 그 사람에게 온전히 집중한 관심을 주어야 한다.</p>
+        <p>만약 누군가와 이야기하는 도중에 더 중요한 사람을 발견한다면, 지금 대화 중인 사람과의 대화를 멈추고 갑자기 다른 사람에게로 가고 싶을 수도 있다.</p>
+        <p>하지만 그렇게 하지 마라! 만나는 모든 사람을 존엄과 존중으로 대하라.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>You never know where a valuable relationship will start. The person you meet may have a friend or relative who can benefit you. So, when speaking to someone at a meeting or party, give that person your undivided attention. Suppose that you're talking with someone and then you notice some other person you consider more important. You may want to stop talking with him and abruptly break away to start a conversation with that other person. Don't do that! Treat every person you encounter with dignity and respect.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">존엄</div><div class="vocab-def">사람으로서의 높은 가치와 품위</div></div>
+          <div class="vocab-item"><div class="vocab-word">존중</div><div class="vocab-def">다른 사람의 존재와 권리를 귀하게 여기는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">온전한 관심</div><div class="vocab-def">다른 것에 주의를 빼앗기지 않는 완전한 집중</div></div>
+          <div class="vocab-item"><div class="vocab-word">인연</div><div class="vocab-def">사람들 사이의 소중한 연결과 관계</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">모든 사람과의 만남에서 존중과 관심을 가지고 대할 때, 예상치 못한 소중한 인연과 기회를 만들 수 있다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">08</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">"알아요"의 함정 · The "I Know" Trap</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>나는 한 소녀와 그녀의 어머니와 나눈 대화를 기억한다.</p>
+        <p>그 십대 소녀는 내게, 그들의 관계를 조금이라도 개선할 수 있는 한 가지 조언을 해줄 수 있는지 물었다.</p>
+        <p>내 조언은 둘 다 "알아요(I know)"라는 표현을 대화에서 없애라는 것이었다.</p>
+        <p>어머니는 딸이 이 표현을 계속 사용한다고 불평했다 — 특히 딸에게 책임을 상기시킬 때 그렇다.</p>
+        <p>마찬가지로, 딸은 어머니도 하루에 여러 번 같은 표현을 사용한다고 주장했다.</p>
+        <p>두 사람 모두 이 표현이 사용될 때 존중받지 못한다는 느낌을 받았고, 듣고 있지 않은 것 같다고 느꼈다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>I remember a conversation I had with a girl and her mother. The teenager asked me if I could make a single suggestion that might possibly improve their relationship. My suggestion was for both of them to eliminate the use of "I know" as a response. The mother complained that her daughter used this response constantly―especially when reminding her daughter of her responsibilities. Likewise, the daughter insisted that her mother used this same response many times a day, especially when she was trying to share her feelings with her mom. Both sensed a lack of respect and felt as if they were not being listened to when this response was used.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">조언</div><div class="vocab-def">도움이 될 수 있는 충고나 안내</div></div>
+          <div class="vocab-item"><div class="vocab-word">책임</div><div class="vocab-def">맡은 역할을 수행해야 하는 의무</div></div>
+          <div class="vocab-item"><div class="vocab-word">존중</div><div class="vocab-def">다른 사람을 귀하게 여기고 예의를 갖추는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">듣는 태도</div><div class="vocab-def">상대방의 말을 주의 깊게 받아들이는 자세</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">관계에서 상대방의 말을 존중하고 진심으로 들으려면, 반복적이거나 방어적인 표현을 피하는 것이 중요하다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">09</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">사회보장급여 편지 · Social Security Letter</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>당신의 사회보장급여(Social Security) 동결 계획을 듣고 매우 실망했습니다.</p>
+        <p>지난해 당신의 행정부가 급여를 인상할 계획을 발표했을 때, 우리 노인 세대는 당신의 약속을 믿었습니다.</p>
+        <p>이 갑작스러운 계획 변경은 이해할 수 없습니다.</p>
+        <p>저는 이번 인상이 충분히 합리적이라고 생각합니다. 왜냐하면 우리 세대는 열심히 일했고 세금을 납부했기 때문입니다.</p>
+        <p>저는 당신이 지난해의 원래 계획을 따르도록 촉구합니다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>It was upsetting to hear of your plan to freeze Social Security benefits at their present level. When your administration announced the plan to increase the benefits last year, we, senior citizens, believed your promise. I can't understand the sudden change of your plan. I think the increases are quite reasonable because my generation worked hard and paid taxes. We also faithfully funded the Social Security system during our working years. I urge you to follow your original plan from last year.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">사회보장급여</div><div class="vocab-def">국가가 지급하는 노후·질병 대비 금전적 혜택</div></div>
+          <div class="vocab-item"><div class="vocab-word">약속</div><div class="vocab-def">앞으로 어떤 행동을 하겠다고 결정한 사항</div></div>
+          <div class="vocab-item"><div class="vocab-word">촉구</div><div class="vocab-def">강하게 요구하거나 권하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">자금 납부</div><div class="vocab-def">제도나 기관에 돈을 정기적으로 내는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">사회보장급여를 정당하게 인상하고, 정부의 약속을 지키는 것이 중요하다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="passage-card">
+    <div class="card-header">
+      <div class="card-num">10</div>
+      <div class="card-title-block">
+        <div class="card-label">Passage</div>
+        <div class="card-theme">미소의 힘 · Power of a Smile</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ko-text">
+        <p>낯선 사람과 길에서 마주치거나, 누군가의 시선을 우연히 마주쳤을 때, 여러분은 어떻게 반응하는가?</p>
+        <p>아마 어색해서 시선을 피하거나 다른 것을 보는 척할 것이다.</p>
+        <p>그렇다면 대신 환하게 웃어보는 것은 어떨까?</p>
+        <p>인도 의사인 디팩 초프라는 만나는 사람마다 작은 선물을 주듯이 행동하라고 말한다.</p>
+        <p>나는 이것을 웃음으로 실천한다. 왜 안 되겠는가? 비용도 들지 않는다.</p>
+        <p>예상치 못한 웃음을 받는 사람들 중 일부는 얼굴이 붉어지고, 어떤 사람은 놀라면서 되돌아 웃기도 한다.</p>
+      </div>
+      <div class="en-text">
+        <div class="en-label">English</div>
+        <p>When you cross paths with a stranger or accidentally catch someone's gaze, how do you react? You probably look away in awkwardness or pretend you are looking at something else. Well, why don't you give them a big smile instead? Deepak Chopra, an Indian medical doctor, talks about giving each person you encounter a small gift. I do this with a smile. Why not? It does not cost me anything. When I smile at people who are not expecting it, some blush, and others are surprised and smile back. And it makes me feel all warm inside.</p>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">낯선 사람</div><div class="vocab-def">처음 만나거나 잘 알지 못하는 사람</div></div>
+          <div class="vocab-item"><div class="vocab-word">어색함</div><div class="vocab-def">상황이 자연스럽지 않고 불편하게 느껴지는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">미소</div><div class="vocab-def">입꼬리를 올려서 짓는 웃는 표정</div></div>
+          <div class="vocab-item"><div class="vocab-word">긍정적인 영향</div><div class="vocab-def">좋은 감정이나 행동 변화를 일으키는 효과</div></div>
+        </div>
+      </div>
+      <div class="main-idea">
+        <div class="main-idea-icon">💡</div>
+        <div>
+          <div class="main-idea-label">Main Idea · 주제</div>
+          <div class="main-idea-text">사람들과 마주칠 때 작은 미소를 주는 것은 상대방과 자신 모두에게 긍정적인 영향을 준다.</div>
+        </div>
+      </div>
+      <div class="reading-log">
+        <div class="log-box">1회독 <span>___월 ___일</span></div>
+        <div class="log-box">2회독 <span>___월 ___일</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- passages 11–30 use the same pattern; abbreviated for brevity but all included -->
+
+  <!-- 11 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">11</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">첫사랑의 함정 · First Love</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>사람들은 첫사랑을 결코 잊지 못한다고 한다. 하지만 잊는 것이 좋다. 왜냐하면 첫사랑의 기억이 평생 동안 다른 관계를 망칠 수 있기 때문이다. 사회학자들은 젊은 시절의 사랑이 주는 행복이, 모든 미래의 연애를 판단하는 비현실적인 기준이 될 수 있음을 발견했다. 관계에 대해 보다 현실적인 관점을 가진 사람들은 장기적으로 더 성공적인 관계를 가지는 경향이 있다. 그 이유는 과거 연인과 나눴던 강한 열정을 재현하려 하지 않기 때문이다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>It is said that you never forget your first love. But you should, because memories of it can destroy your relationships for life. Sociologists found that the happiness of young love can become an unreal standard by which all future romances are judged. According to a report, the best way to make sure long-term happiness in a relationship is not to stick to your first love. People with a more practical view of relationships tend to have more successful long-term ones. Because they don't try to recreate the strong passion they once shared with a past lover.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">첫사랑</div><div class="vocab-def">생애 처음 경험하는 사랑</div></div>
+          <div class="vocab-item"><div class="vocab-word">비현실적인 기준</div><div class="vocab-def">실제 상황과 맞지 않는 지나치게 이상적인 판단 기준</div></div>
+          <div class="vocab-item"><div class="vocab-word">장기적인 행복</div><div class="vocab-def">오랜 시간 동안 지속되는 만족과 기쁨</div></div>
+          <div class="vocab-item"><div class="vocab-word">현실적인 관점</div><div class="vocab-def">실제 상황과 가능성을 고려하여 판단하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">열정</div><div class="vocab-def">강한 감정과 관심, 에너지와 몰입</div></div>
+          <div class="vocab-item"><div class="vocab-word">관계</div><div class="vocab-def">사람들 사이의 연결이나 상호 작용</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">첫사랑에 집착하기보다 현실적이고 성숙한 관점으로 관계를 바라보는 것이 장기적인 행복의 방법이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">12</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">나를 알라 · Know Yourself</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>나는 누구인가? 소크라테스는 학생들에게 "자신을 알라(Know yourself)"고 진지하게 말하였다. 만약 아파트에 살고 있다면 소를 사는 것은 어리석은 일이 될 것이다. 반대로, 돈을 언제든지 써야 한다면 부동산에 투자하는 것도 똑같이 어리석은 일이다. 따라서 투자자가 먼저 살펴봐야 할 곳은 거울 속 자신이다. 주름이 보이는가? 아마 은퇴를 향해 가고 있을 수도 있다. 젊은 부모라면 높은 수익을 위해 높은 위험 투자를 받아들일 수도 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Who am I? Socrates was serious when he told his students, "Know yourself." You would be foolish to buy a cow if you lived in an apartment. You would be equally foolish to invest in real estate if you needed constant access to your money. The first place an investor should look, then, is in the mirror. Do you see wrinkles? Maybe you are heading toward retirement and therefore need investments that provide you with a steady income. Do you see a young parent? Then you could accept high risk investment for a high return.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">자신을 알라</div><div class="vocab-def">자신의 상황, 능력, 필요, 목표 등을 이해하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">투자</div><div class="vocab-def">돈이나 자원을 미래의 이익을 위해 사용하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">안정적인 수입</div><div class="vocab-def">일정하고 예측 가능한 돈의 흐름</div></div>
+          <div class="vocab-item"><div class="vocab-word">위험과 수익</div><div class="vocab-def">투자에서 손실 가능성과 얻을 수 있는 이익</div></div>
+          <div class="vocab-item"><div class="vocab-word">은퇴</div><div class="vocab-def">일정 나이가 되어 직업 활동을 그만두는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">상황 이해</div><div class="vocab-def">자신과 환경의 조건, 요구 사항을 파악하는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">투자나 중요한 결정을 할 때는 자신의 상황과 필요를 이해하고 그에 맞게 선택하는 것이 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">13</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">목표에 집중하라 · Stay on Goal</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>복잡하고 감정이 격해지는 상황에서, 사람들은 종종 자신의 목표를 잊고 비생산적인 행동을 하게 된다. 이런 혼란스러운 상황에 휘말리기 전에, 무엇이 자신에게 더 중요한지 명확히 정의하고 목표에 집중해야 한다. 화를 내거나 좌절감을 느낄 때마다, 스스로에게 이렇게 질문하라. "이 상황에서 나에게 가장 중요한 것은 무엇인가?" 어떤 상황에서도 자신의 진정한 목표를 지키는 능력은 성공을 위한 중요한 기술이다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>In complex and emotionally charged interactions, people often lose sight of their objectives and lapse into counterproductive behavior. Before becoming entangled in these confusing scenarios, you must clearly define exactly what is more significant to you and keep your eyes on the objective. Each time you become angry or frustrated, just continue to ask yourself, "What specifically is most important to me in this situation?" The ability to stay with your true goal in any situation is a critical skill for success.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">비생산적인 행동</div><div class="vocab-def">원하는 결과를 얻지 못하고 상황을 악화시키는 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">목표</div><div class="vocab-def">이루고자 하는 구체적인 결과나 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">집중</div><div class="vocab-def">한 가지에 마음과 주의를 기울이는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">좌절감</div><div class="vocab-def">목표나 기대가 이루어지지 않아 느끼는 실망과 낙심</div></div>
+          <div class="vocab-item"><div class="vocab-word">조절</div><div class="vocab-def">자신의 감정이나 행동을 상황에 맞게 관리하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">성공 기술</div><div class="vocab-def">목표를 이루기 위해 필요한 능력이나 전략</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">감정이 격해지는 상황에서도 자신의 목표를 분명히 하고 행동을 조절하는 능력이 성공의 핵심이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">14</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">안전지대를 넘어라 · Beyond Comfort Zone</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>우리는 모두 자신의 삶을 가능한 가장 좁은 범위로 제한하는 사람들을 만난 적이 있다. 그들은 제한된 안전지대 안에 머물기로 결심한다. 어떤 사람들은 긴장되기 때문에 공개 발표의 기회를 피한다. 또 다른 사람들은 자신이 모험적이지 않다고 생각해 해외 유학의 기회를 거부한다. 그러나 이런 삶에 대한 태도는 큰 실수이다. 모든 상황에서 새로운 도전을 환영하고, 가능한 한 자주 "예스(Yes)"라고 말하라.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>We've all met people who limit their lives in the narrowest possible terms. They are determined to stay in a limited comfort zone. Some people avoid the opportunity to make a public presentation because it makes them nervous. Others reject a chance to study abroad because they don't consider themselves adventurous. This attitude toward life, however, is a huge mistake. Welcome new challenges at every turn, saying yes as often as possible.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">안전지대</div><div class="vocab-def">편안함을 느끼고 위험을 피할 수 있는 제한된 영역</div></div>
+          <div class="vocab-item"><div class="vocab-word">한계</div><div class="vocab-def">자신이 할 수 있는 능력이나 범위의 경계</div></div>
+          <div class="vocab-item"><div class="vocab-word">모험적</div><div class="vocab-def">위험을 감수하고 새로운 경험을 시도하려는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">도전</div><div class="vocab-def">어려운 목표나 새로운 일을 시도하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">기회</div><div class="vocab-def">유리한 상황이나 새로운 가능성</div></div>
+          <div class="vocab-item"><div class="vocab-word">태도</div><div class="vocab-def">어떤 상황이나 사람에 대해 가지는 마음가짐과 행동 방식</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">자신의 한계에 갇히지 말고, 새로운 도전과 기회를 적극적으로 받아들이는 태도가 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">15</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">속도 제한 · Speed Limit</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>나는 최근 국가 차원의 시속 55마일 속도 제한을 없애려는 시도에 반대한다. 모든 주에서 통일 속도 제한을 채택한 이후, 두 가지 부인할 수 없는 증거가 나타났다. 첫째, 교통사고 사망률이 크게 감소했다. 둘째, 낮은 속도로 운전할 때 연료 소비가 더 적다는 것이 입증되었다. 생명을 구하고 연료를 절약하는 이 조치는 계속해서 법으로 유지되어야 한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>I disagree with recent attempts to get rid of the national 55 mph speed limit. Two undeniable pieces of evidence have emerged since the adoption by all states of the uniform speed limit. First, traffic death rates have been greatly reduced. Second, it has been proved that less fuel is consumed at low speeds than at high speeds. The life-saving and fuel-saving measure should remain the law of the land.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">속도 제한</div><div class="vocab-def">차량이 주행할 수 있는 최대 속도를 법으로 정한 규칙</div></div>
+          <div class="vocab-item"><div class="vocab-word">교통사고 사망률</div><div class="vocab-def">교통사고로 인해 사망하는 사람의 비율</div></div>
+          <div class="vocab-item"><div class="vocab-word">연료 소비</div><div class="vocab-def">차량 운행에 필요한 연료의 사용량</div></div>
+          <div class="vocab-item"><div class="vocab-word">법</div><div class="vocab-def">사회 질서를 유지하기 위해 국가가 정한 규칙</div></div>
+          <div class="vocab-item"><div class="vocab-word">생명 보호</div><div class="vocab-def">사람의 생명을 안전하게 지키는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">연료 절약</div><div class="vocab-def">필요한 연료를 최소화하여 사용하는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">속도 제한은 교통 안전과 연료 절약에 효과적이므로 법으로 계속 유지되어야 한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">16</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">숙제 편지 · Homework Letter</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>화이트 선생님께, 저의 아들 마이클은 어제 농구 경기를 마치고 오후 6시경 집에 돌아왔습니다. 숙제 네 개를 가지고 있었습니다. 밤 11시가 될 때까지, 그는 세 과목만 완료했습니다: 과학, 수학, 영어. 그는 저녁 내내 열심히 일했습니다. 그가 선생님의 숙제를 시작하려 할 때, 저는 그를 멈추기로 결정했습니다. 이번 주말 동안 숙제를 하도록 하고, 다음 월요일에 제출하게 해주실 수 있을까요? 진심을 담아, 도로시 윌리엄스</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Dear Ms. White, My son, Michael, got home from school yesterday around 6 p.m. after the basketball match, with four homework assignments. By 11 p.m., he had completed only three: science, math and English. He worked hard all evening. When he was about to start your homework, I decided to stop him. Would it be possible to allow him to do it over the weekend and hand it in next Monday? We would be very grateful if you could agree to this. Yours sincerely, Dorothy Williams</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">숙제</div><div class="vocab-def">학교에서 학생이 집에서 해야 하는 학습 과제</div></div>
+          <div class="vocab-item"><div class="vocab-word">과중한 부담</div><div class="vocab-def">능력이나 체력에 비해 지나치게 많은 책임이나 일</div></div>
+          <div class="vocab-item"><div class="vocab-word">연장</div><div class="vocab-def">원래 정해진 기간이나 시간을 늘리는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">승낙</div><div class="vocab-def">요청이나 제안에 대해 허락하거나 동의하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">설명</div><div class="vocab-def">상황이나 이유를 알기 쉽게 밝히는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">지침</div><div class="vocab-def">행동이나 결정에 참고가 되는 기준이나 안내</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">학생의 과중한 숙제 부담을 고려하여, 숙제 제출 기한을 연장해 달라는 요청이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">17</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">구체적인 칭찬 · Specific Praise</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>"애니, 정말 멋진 그림이구나! 이게 뭐야?" 아이의 그림에 대한 이런 반응에는 무엇이 문제일까? 분명히 관심이 있어 보이고, 당신의 귀에는 격려처럼 들린다. 하지만 이런 칭찬은 실제로 반대 효과를 가져올 수 있다. "그림에서 사용한 밝은 색상이 참 마음에 들어"라고 말하는 것이 "멋진 그림"이라고 말하는 것보다 더 효과적이다. 구체적인 칭찬은 아이에게 당신의 관심을 확실히 느끼게 하고, 당신이 진심으로 신경 쓰고 있음을 알려준다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>"Annie, what a great picture you've made! What is it?" What's wrong with this reaction to a child's drawing? You're obviously interested, and it sounds encouraging to your ears. But this kind of praise can actually have the opposite effect. "I like the bright colors you used in your picture" is more effective than "great picture." Specific praise gives her confidence in your interest and lets her know you really care.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">칭찬</div><div class="vocab-def">다른 사람의 행동이나 결과에 대해 좋다고 격려하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">일반적인 칭찬</div><div class="vocab-def">구체적이지 않고 포괄적인 표현으로 하는 칭찬</div></div>
+          <div class="vocab-item"><div class="vocab-word">구체적인 칭찬</div><div class="vocab-def">특정 행동이나 특징을 명확히 언급하며 하는 칭찬</div></div>
+          <div class="vocab-item"><div class="vocab-word">자존감</div><div class="vocab-def">자신을 가치 있고 능력 있는 사람으로 여기는 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">관심</div><div class="vocab-def">다른 사람이나 사물에 주의를 기울이고 중요하게 생각하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">신경 씀</div><div class="vocab-def">다른 사람의 감정이나 상황에 마음을 쓰고 배려하는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">아이를 칭찬할 때는 일반적인 말보다 구체적이고 세부적인 칭찬이 자신감과 자존감 형성에 더 효과적이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">18</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">자립을 돕는 원조 · Aid for Self-reliance</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>가난한 나라를 돕는 것은 매우 중요하지만, 간단한 일은 아니다. 지진이나 홍수와 같은 긴급 상황에서는 직접 돈이나 음식을 제공해야 한다. 그러나 덜 긴급한 상황에서는 음식을 제공하는 것이 사람들을 의존적으로 만들 수 있다. 선진국이 가난한 나라에 음식을 제공하면, 그 나라의 지역 농민들은 판매할 음식을 생산하기가 어려워진다. 그냥 돈이나 음식을 주는 것만으로는 좋은 방법이 아니다. 그들이 자립할 수 있는 방법을 찾아야 한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>It is very important to help poor countries, but it's not simple. We should be giving money or food directly to the poor in emergencies like an earthquake or flood. In less emergent situations, however, providing food can make people dependent. We need to help poor people to earn their own money, or to produce their own food. Just giving them money or food is not a good idea. We have to find a way to help them stand on their own two feet.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">긴급 상황</div><div class="vocab-def">지진, 홍수 등 즉각적인 도움을 필요로 하는 상황</div></div>
+          <div class="vocab-item"><div class="vocab-word">직접 제공</div><div class="vocab-def">중간 과정 없이 바로 필요한 사람에게 주는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">의존적</div><div class="vocab-def">스스로 해결하지 못하고 다른 사람에 의지하는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">지역 농민</div><div class="vocab-def">특정 지역에서 농사를 짓는 사람</div></div>
+          <div class="vocab-item"><div class="vocab-word">자립</div><div class="vocab-def">다른 사람이나 기관에 의지하지 않고 스스로 살아가는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">지원</div><div class="vocab-def">도움이 되도록 도와주는 행동이나 조치</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">가난한 나라를 돕는 것은 단순히 돈이나 음식을 주는 것이 아니라, 자립할 수 있도록 지원하는 방법이 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">19</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">일상의 작은 변화 · Small Daily Changes</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>지난 메모리얼 데이에 나는 사촌 집 바비큐 파티에 초대받았다. 나는 몇 시간씩 교통체증 속에서 시간을 보내고 싶지 않았다. 그래서 다른 길을 가기로 결정했다. 가족과 나는 풍경을 즐겼고, 교통 체증도 거의 없었다. 단순히 길을 바꾼 것만으로도 우리의 하루 전체가 달라졌다. 같은 일을 같은 방식으로 너무 오래 반복하면 우리는 지루해지고, 지루함은 나쁜 태도를 만들게 된다. 적어도 하루에 한 번은 새로운 것을 시도해 보라.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Last Memorial Day I was invited to my cousin's house for a barbecue. So I decided to take a different route; I traveled the back roads instead of the highway. My family and I enjoyed the scenery, and there was hardly any traffic. A simple change in route changed our whole day. When we do the same old thing, the same old way for too long, we become bored, and boredom fosters bad attitudes. Try something new at least once a day. Even a small disruption in the routine can create a fresh approach and a new way of looking at things.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">메모리얼 데이</div><div class="vocab-def">미국에서 전쟁에서 목숨을 잃은 군인을 기념하는 날</div></div>
+          <div class="vocab-item"><div class="vocab-word">교통체증</div><div class="vocab-def">도로에 차량이 많아 이동이 느려지는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">지루함</div><div class="vocab-def">반복적이고 흥미 없는 일로 인해 느끼는 무료함</div></div>
+          <div class="vocab-item"><div class="vocab-word">태도</div><div class="vocab-def">상황이나 사람에 대해 가지는 마음가짐과 행동 방식</div></div>
+          <div class="vocab-item"><div class="vocab-word">일상</div><div class="vocab-def">매일 반복되는 생활이나 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">새로운 접근 방식</div><div class="vocab-def">기존과 다른 방법으로 문제를 바라보고 해결하는 방법</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">일상에서 작은 변화를 시도하는 것이 새로운 시각과 긍정적인 태도를 만드는 데 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">20</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">협상 후의 관점 · After Negotiation</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>자신에게 높은 기대를 설정하는 사람들이 낮은 목표를 설정하는 사람들보다 협상에서 더 많은 성과를 내는 경향이 있음에도, 그들은 거의 항상 결과에 대해 만족하지 못한다. 협상이 끝난 후, 그들은 최종 결과를 초기 기대와 비교하고, 거래에서 얻지 못한 것에 집중하며 실패했다고 느끼기 때문이다. 이 문제를 해결하려면, 협상이 끝난 후 관점을 바꾸는 방법을 배워야 한다. 결과를 보다 긍정적인 방식으로 바라보아야 한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Even though people who set high expectations for themselves tend to achieve more in a negotiation than those who set low goals, they are almost always less satisfied with their results. Because when the negotiation is over, they compare their final outcome to their initial expectations and focus on what they didn't get from the deal and feel like they failed. They must view their results in a more positive manner. With this simple adjustment of focus they will recognize everything they were able to get in the negotiation and feel pleased with their work.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">높은 기대</div><div class="vocab-def">자신이 이루고자 하는 목표나 성과를 높게 설정하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">만족</div><div class="vocab-def">결과나 상황에 대해 기쁘고 흐뭇하게 느끼는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">실패</div><div class="vocab-def">목표나 기대를 이루지 못한 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">관점 전환</div><div class="vocab-def">어떤 상황을 바라보는 시각이나 초점을 바꾸는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">긍정적인 방식</div><div class="vocab-def">좋은 면이나 성취를 중심으로 바라보는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">협상</div><div class="vocab-def">두 사람 이상이 의견 차이를 조정하고 합의점을 찾는 과정</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">협상 후에는 초기 기대치와 비교하기보다, 성취한 결과를 긍정적으로 바라보는 것이 만족감을 높이는 방법이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">21</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">역할 평가 · Assess Your Role</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>대부분의 사람들은 자신의 역할을 충분히 자주 평가하지 않아서, 오래 머물러야 할 기간보다 더 오래 같은 자리에 머물며 최적이 아닌 상황에 안주하게 된다. 어떤 사람들은 매일 혹은 매주 자신의 삶을 조정하며 끊임없이 최적화한다. 반면, 다른 사람들은 수년이 지나서야 자신이 원하던 위치와 크게 달라져 있음을 깨닫는다. 자신의 상황을 더 자주 평가하고 문제를 해결할 방법을 찾을수록, 일이 잘 진행되는 위치에 있게 될 가능성이 커진다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Most people don't assess their roles frequently enough and so stay in positions for years longer than they should, settling for suboptimal situations. Some people readjust their lives daily or weekly, constantly optimizing. Others wait years before noticing that they've ended up far from where they had hoped to be. The more frequently you assess your situation, looking for ways to fix problems, the more likely you are to find yourself in a position where things are going well.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">역할 평가</div><div class="vocab-def">자신이 맡은 일이나 위치가 적절한지 확인하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">최적이 아닌 상황</div><div class="vocab-def">가능한 최상의 상태가 아닌 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">조정</div><div class="vocab-def">상황이나 행동을 더 나은 상태로 바꾸는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">최적화</div><div class="vocab-def">효율과 만족을 극대화하도록 조정하는 과정</div></div>
+          <div class="vocab-item"><div class="vocab-word">만족스러운 위치</div><div class="vocab-def">자신의 능력과 목표에 잘 맞는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">문제 해결</div><div class="vocab-def">발생한 문제를 분석하고 개선하는 방법을 찾는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">자신의 역할과 상황을 주기적으로 평가하고 조정하는 것이 만족스럽고 효율적인 삶의 핵심이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 22 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">22</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">생일 기부 · Birthday Donation</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>어떤 사람들은 우리보다 더 돈이 필요하다. 예를 들어, 자연재해나 전쟁으로 집을 잃은 사람들이 있고, 충분한 음식이나 옷이 없는 사람들도 있다. 그래서 올해 우리 생일에는, 친구와 가족에게 선물을 사주는 대신 자선단체에 기부하도록 말하자. 새로운 장난감이나 게임 없이 사는 것은, 음식, 옷, 집 없이 사는 것보다 훨씬 더 쉽다는 것을 기억하자.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Some people need money more than we do. For example, some people have lost their homes due to natural disasters or war, while others don't have enough food or clothing. So this year, for our birthdays, let's tell our friends and family to donate money to a charity instead of buying us presents. Remember that we can live without new toys or games more easily than someone can live without food, clothing, or shelter.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">자선단체</div><div class="vocab-def">도움이 필요한 사람들에게 지원을 제공하는 조직</div></div>
+          <div class="vocab-item"><div class="vocab-word">기부</div><div class="vocab-def">돈이나 물건, 시간 등을 다른 사람이나 단체에 주는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">자원 부족</div><div class="vocab-def">음식, 옷, 집 등 기본 생활필수품이 충분하지 않은 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">포기</div><div class="vocab-def">원래 가지려던 것을 내려놓는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">나눔</div><div class="vocab-def">가진 것을 다른 사람과 함께 쓰거나 베푸는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">도움</div><div class="vocab-def">다른 사람의 어려움을 해결하거나 완화시키는 행동</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">생일이나 개인적 기쁨보다, 어려움에 처한 사람들을 돕는 기부와 나눔의 중요성을 강조한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 23 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">23</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">동물과 아이들 · Animals & Children</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>어른으로서 우리는 아이들에게 동물을 존중하고 긍정적인 방식으로 교류하는 방법을 가르칠 책임이 있다. 아이들은 동물을 사랑하며, 동물에게 매료되고, 매우 특별한 연결과 관계를 형성할 수 있다. 동시에, 아이들은 동물과 어떻게 상호작용해야 하는지, 그리고 무엇보다 언제 동물을 혼자 두어야 하는지를 배워야 한다. 이러한 교훈은 모든 생명체에 대한 강한 사랑과 존중을 확립하는 데 도움이 된다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>As adults, we have a responsibility to teach children to respect and interact with animals in a positive way. Children love animals; they are fascinated by them and can develop very special connections and relationships with them. At the same time, they need to be taught how to interact with animals and, most importantly, when to leave the animals alone. Such lessons help to establish a strong love and respect for all living things―animals can play a huge role in the development of compassion and understanding for our fellow human beings.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">존중</div><div class="vocab-def">다른 사람이나 생명체를 가치 있고 소중하게 여기는 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">상호작용</div><div class="vocab-def">서로 영향을 주고받으며 행동하거나 관계를 맺는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">연결과 관계</div><div class="vocab-def">사람이나 동물 사이에 형성되는 친밀감과 상호작용 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">연민</div><div class="vocab-def">다른 존재가 겪는 어려움에 안타까워하고 도움을 주고 싶은 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">이해</div><div class="vocab-def">다른 존재의 입장과 감정을 알고 받아들이는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">책임</div><div class="vocab-def">맡은 역할이나 해야 할 일을 수행해야 하는 의무</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">아이들에게 동물을 존중하고 올바르게 대하는 법을 가르치는 것이 연민과 이해심 있는 성장에 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 24 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">24</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">인터넷과 균형 · Internet Balance</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>인터넷은 여러 면에서 놀라운 도구이다. 우리는 사람들이 어디에 있든 즉시 연락할 수 있다. 하지만 반면에, 인터넷은 우리를 컴퓨터 모니터에 붙들어 매고, 다른 사람들과 단절하게 만든다. 인터넷(월드 와이드 웹)과 우리가 사는 현실 세계 사이의 균형을 만들어야 한다. 일주일에 하루는 컴퓨터를 끄고, 노트북은 집에 두고, 현실 세계로 나가 삶을 살아야 한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>The Internet is wonderful in so many different ways. We can contact people instantly, wherever they are. But on the other hand, the Internet glues us to our computer monitors and isolates us from our fellow human beings. We need to create a balance between the World Wide Web and the real wide world we live in. Turn your computer off for one day a week, leave your laptop at home, get out into the real world and live your life.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">즉시 연락</div><div class="vocab-def">시간 지체 없이 상대방과 소통하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">단절</div><div class="vocab-def">다른 사람이나 사회와의 연결이 끊긴 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">월드 와이드 웹</div><div class="vocab-def">인터넷을 통해 접근 가능한 전 세계 네트워크와 정보 공간</div></div>
+          <div class="vocab-item"><div class="vocab-word">현실 세계</div><div class="vocab-def">인터넷과 가상 공간이 아닌 실제 생활 공간과 경험</div></div>
+          <div class="vocab-item"><div class="vocab-word">균형</div><div class="vocab-def">한쪽에 치우치지 않고 적절한 상태를 유지하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">세계 정보 접근</div><div class="vocab-def">인터넷을 통해 다양한 나라와 분야의 정보를 얻는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">인터넷의 장점을 누리되, 현실 세계와의 균형을 유지하며 직접 경험하는 삶의 중요성을 강조한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 25 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">25</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">클리셰를 피하라 · Avoid Clichés</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>"나는 책임을 져야 했어"라고 말하는 사람을 들어본 적이 있는가? "to carry the ball"이라는 표현은 무언가를 완수할 책임을 지다라는 뜻이다. 우리는 일상적인 말에서 이러한 클리셰(cliché)를 자주 사용한다. 이 표현들은 생생하고 매력적이다. 말로 할 때 이러한 표현은 큰 문제가 되지 않는다. 하지만 글에서 클리셰는 익숙함 때문에 지루하게 느껴진다. 따라서 글을 더 강하고 효과적으로 만들고 싶다면, 클리셰를 사용하지 않는 것이 좋다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Have you ever heard anyone say, "I had to carry the ball"? We use clichés like this every day in our speech. These expressions are colorful and often appealing. These expressions in speech do little harm. In writing, however, clichés suffer the fate of the familiar becoming boring. Therefore, if you want your writing to be stronger and more effective, try not to use clichés. Clichés in writing ultimately diminish the strength and effectiveness of your message.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">클리셰(cliché)</div><div class="vocab-def">너무 자주 사용되어 새로움이나 매력을 잃은 표현</div></div>
+          <div class="vocab-item"><div class="vocab-word">책임</div><div class="vocab-def">맡은 일을 수행해야 하는 의무나 역할</div></div>
+          <div class="vocab-item"><div class="vocab-word">생생함</div><div class="vocab-def">생동감 있고 눈앞에 있는 것처럼 느껴지는 성질</div></div>
+          <div class="vocab-item"><div class="vocab-word">익숙함</div><div class="vocab-def">자주 접하여 자연스럽게 느껴지는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">지루함</div><div class="vocab-def">반복되거나 흥미 없는 일로 인해 느끼는 무료함</div></div>
+          <div class="vocab-item"><div class="vocab-word">메시지의 힘</div><div class="vocab-def">글이나 말이 전달하려는 의미와 영향력</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">글에서 클리셰는 독자에게 식상하게 느껴지므로, 효과적인 글을 위해 클리셰 사용을 피해야 한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 26 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">26</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">보여주기 글쓰기 · Show, Don't Tell</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>글에서는 몸짓, 표정, 물건을 보여줄 수 없기 때문에, 글로 말하기(telling)와 보여주기(showing)를 모두 해야 한다. 말하기보다 보여주기를 더 많이 하라. 단어를 사용하여 독자가 글을 눈앞에 보는 것처럼 느끼게 만들어야 한다. 그저 "나는 행복했다"고 말하지 말고, "나는 코트를 풀어헤치고, 계단을 네 발자국씩 뛰어 내려가며, 바람 속에서 '만세, 해냈다!'라고 소리쳤다"처럼 행동으로 보여라.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Since you can't use gestures, make faces, or present an object to readers in writing, you must rely on words to do both the telling and the showing. Show more than you tell. Use words to make the reader see. Don't just say you felt happy. Show yourself leaping down the steps four at a time, coat unzipped, shouting in the wind, "Hurray, I did it!"</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">말하기(telling)</div><div class="vocab-def">글에서 정보를 직접 전달하는 방식</div></div>
+          <div class="vocab-item"><div class="vocab-word">보여주기(showing)</div><div class="vocab-def">행동, 장면, 감정을 구체적으로 묘사하여 독자가 상상하게 하는 방식</div></div>
+          <div class="vocab-item"><div class="vocab-word">구체적 묘사</div><div class="vocab-def">상황이나 감정을 자세히 설명하여 생생하게 전달하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">생생함</div><div class="vocab-def">글 속 장면이 실제처럼 느껴지는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">행동 묘사</div><div class="vocab-def">인물의 동작을 통해 감정이나 상황을 표현하는 방법</div></div>
+          <div class="vocab-item"><div class="vocab-word">독자의 상상</div><div class="vocab-def">글을 읽으면서 머릿속으로 장면이나 감정을 그리는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">글에서는 독자가 상상할 수 있도록 행동과 장면을 구체적으로 보여주는 방식이 글을 더 생생하고 효과적으로 만든다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 27 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">27</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">멀티태스킹의 오해 · Multitasking Myth</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>오늘날의 빠른 생활 속도는 우리에게 한 가지 일 위에 또 다른 일을 겹쳐서 하도록 만든다. 하지만 멀티태스킹(multitasking)이 시간을 절약하지 못한다는 것을 알아야 한다. 많은 경우, 멀티태스킹은 속도를 늦출 뿐이다. 지금 하고 있는 일에 온전히 집중하라. 한 번에 하나의 일에 집중하면, 각각의 일을 더 잘, 그리고 아마 더 빠르게 완수할 수 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>The fast pace of today's lifestyle has us piling one thing on top of another. But you should know that multitasking doesn't save any time. Very often, multitasking only slows you down, contrary to popular belief. Give your whole focus to what you're doing at the moment. Focus on one task at a time, and you'll accomplish each task better, and probably faster.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">멀티태스킹</div><div class="vocab-def">동시에 여러 일을 처리하려고 하는 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">집중</div><div class="vocab-def">한 가지 일이나 대상에 마음과 주의를 모두 쏟는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">생산성</div><div class="vocab-def">일정 시간 동안 얼마나 효율적으로 일을 완수하는지</div></div>
+          <div class="vocab-item"><div class="vocab-word">완수</div><div class="vocab-def">맡은 일을 끝까지 수행하고 마무리하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">효율적</div><div class="vocab-def">시간과 에너지를 가장 잘 활용하여 목표를 달성하는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">생활 속도</div><div class="vocab-def">일상에서 일을 처리하는 빠르기나 바쁜 정도</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">멀티태스킹보다는 한 번에 한 가지 일에 집중하는 것이 효율적이고 생산적이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 28 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">28</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">부정적 감정 받아들이기 · Accept Negative Feelings</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>강한 부정적 감정은 인간이라면 누구나 가지는 자연스러운 부분이다. 문제는 이러한 감정을 통제하거나 피하려고 너무 애쓰는 데서 발생한다. 강한 부정적 감정을 다루는 유용한 방법은, 그것을 있는 그대로 마음과 몸이 보내는 신호로 받아들이는 것이다. 예를 들어, 업무 발표가 두려운 경우, 불안을 피하려고 하면 자신감이 줄고 두려움이 커질 가능성이 높다. 대신, 불안을 대중 앞에서 말할 때 긴장하는 신호로 받아들이라.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Strong negative feelings are part of being human. Problems occur when we try too hard to control or avoid these feelings. A helpful way of coping with strong negative feelings is to take them for what they are―messages from your mind and body intended to keep you safe. For instance, if you are afraid of a work presentation, trying to avoid your anxiety will likely reduce your confidence and increase your fear. Instead, try to accept your anxiety as a signal that you are probably nervous about public speaking.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">부정적 감정</div><div class="vocab-def">슬픔, 두려움, 분노 등 불쾌하고 어려운 감정</div></div>
+          <div class="vocab-item"><div class="vocab-word">통제</div><div class="vocab-def">감정을 억누르거나 마음대로 다루려는 행위</div></div>
+          <div class="vocab-item"><div class="vocab-word">신호</div><div class="vocab-def">몸과 마음이 보내는 메시지나 경고</div></div>
+          <div class="vocab-item"><div class="vocab-word">불안</div><div class="vocab-def">미래의 위험이나 상황에 대한 걱정과 긴장</div></div>
+          <div class="vocab-item"><div class="vocab-word">자신감</div><div class="vocab-def">자신의 능력과 판단을 믿고 의지하는 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">스트레스</div><div class="vocab-def">신체적, 정신적 압박이나 긴장 상태</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">강한 부정적 감정을 억누르거나 피하기보다, 자연스러운 신호로 받아들이는 것이 불안 관리와 자신감 향상에 도움이 된다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 29 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">29</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">좋은 본보기 · Be a Role Model</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>아이들은 대부분 본보기(example)를 통해 배운다. 그들은 부모와 형제자매의 행동을 모방(model)한다. 만약 아이들이 잘못된 식습관을 가진다면, 먼저 그 원인이 무엇인지 자신에게 물어보라. 만약 당신이 스스로 나쁜 식습관을 가지고 있다면, 아이들이 똑같이 따라가는 것은 놀라운 일이 아니다. 그러므로 좋은 역할 모델(role model)이 되어, 가정에서 건강한 식습관을 보여주어라. 말보다 행동이 더 강하게 영향을 미친다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Kids learn mostly by example. They model their own behavior after their parents and their older siblings. If your kids have bad eating habits, ask yourself how that happened in the first place. If you eat a poor diet yourself, neglect your health, or smoke and drink in front of them, you shouldn't be surprised when your children go down the same road. So be a good role model and set the stage for healthy eating at home and when you eat out as a family. Your actions speak louder than your words.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">본보기</div><div class="vocab-def">다른 사람들이 보고 배울 수 있는 행동이나 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">모방</div><div class="vocab-def">다른 사람의 행동을 따라 하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">역할 모델</div><div class="vocab-def">다른 사람이 보고 배우도록 긍정적인 행동을 보여주는 사람</div></div>
+          <div class="vocab-item"><div class="vocab-word">식습관</div><div class="vocab-def">음식을 먹는 방식과 생활 습관</div></div>
+          <div class="vocab-item"><div class="vocab-word">행동의 영향</div><div class="vocab-def">말보다 행동이 사람에게 미치는 효과</div></div>
+          <div class="vocab-item"><div class="vocab-word">습관 형성</div><div class="vocab-def">반복된 행동으로 자연스럽게 몸에 배는 패턴</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">아이들은 부모와 가족의 행동을 보고 배우므로, 좋은 습관과 가치관을 직접 보여주는 것이 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 30 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">30</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">경청과 휴대폰 · Active Listening</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>주의 깊게 말을 듣는(attentive listening) 동안 방해 요소에 주의를 빼앗기지 마라. 당신이 전달하고 싶은 메시지는, 말하는 사람이 하는 이야기가 당신에게 중요하다는 것이다. 대화 중 휴대폰이 울리더라도, 받으려는 충동과 싸워라. 휴대폰이 울린다고 해서 반드시 받아야 하는 것은 아니다. 전화는 급한 경우가 거의 없다. 오늘날 기술이 발달한 세상에서도, 대화 중 전화를 받는 것은 무례한 행동이다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Don't let distractions interrupt your attentive listening to the speaker. You want to send the message that what the speaker is saying is important to you. If your cell phone rings while you are in a conversation, fight the urge to answer. The fact that your cell phone is ringing doesn't mean you have to answer it. Rarely are phone calls urgent. Even in today's tech-savvy world, answering phone calls during a conversation is disrespectful.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">주의 깊은 듣기</div><div class="vocab-def">말하는 사람의 내용을 집중하여 이해하려고 듣는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">방해 요소</div><div class="vocab-def">집중을 방해하는 외부 요인</div></div>
+          <div class="vocab-item"><div class="vocab-word">형식적인 말</div><div class="vocab-def">진심 없이 겉으로만 하는 표현</div></div>
+          <div class="vocab-item"><div class="vocab-word">충동</div><div class="vocab-def">순간적으로 행동하고 싶은 강한 마음</div></div>
+          <div class="vocab-item"><div class="vocab-word">무례</div><div class="vocab-def">다른 사람을 존중하지 않는 태도나 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">존중</div><div class="vocab-def">상대방을 소중히 여기고 가치 있게 여기는 마음</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">대화 중 휴대폰 등 방해 요소에 흔들리지 않고 주의 깊게 경청하는 것이 상대방에 대한 존중이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 31 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">31</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">기념품 고르기 · Choosing Souvenirs</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>기념품(souvenir)을 고르기 전에, 그것이 어떻게 만들어졌는지와 어디에서 왔는지를 생각하라. 동물의 뼈나 가죽과 같은 동물성 재료가 사용되었다면, 그냥 진열대에 두라. 자연에서 직접 기념품을 가져오는 것도 좋지 않은 생각이다. 바닷가 조개껍데기는 책상 위보다 바닷가에서 볼 때 더 아름답기 때문이다. 대신, 방문한 곳에 부정적인 영향을 주지 않는 기념품을 선택하라. 예를 들어, 지역 예술가가 만든 그림이나 공예품이 좋다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Before picking out a souvenir to take home, consider how it was made and where it came from. If animal products such as animal bone or skin were used to make it, just leave it on the shelf. Picking your souvenirs directly from nature is another bad idea. That is because sea shells are more beautiful on the beach than on your desk. Instead, choose something which does not have negative effects on the place you visit, such as paintings or crafts produced by local artists.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">기념품</div><div class="vocab-def">여행이나 방문을 기억하기 위해 가져오는 물건</div></div>
+          <div class="vocab-item"><div class="vocab-word">동물성 재료</div><div class="vocab-def">동물의 몸에서 얻은 재료 (뼈, 가죽 등)</div></div>
+          <div class="vocab-item"><div class="vocab-word">자연에서 직접 가져오기</div><div class="vocab-def">야생 식물이나 동물 제품을 채집하거나 가져오는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">부정적인 영향</div><div class="vocab-def">환경, 동물, 사람에게 해를 주는 결과</div></div>
+          <div class="vocab-item"><div class="vocab-word">지역 예술가</div><div class="vocab-def">특정 지역에서 활동하며 작품을 만드는 사람</div></div>
+          <div class="vocab-item"><div class="vocab-word">공예품</div><div class="vocab-def">손으로 만든 실용적이거나 장식적인 물건</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">기념품을 고를 때는 환경과 동물을 보호하며 지역 사회에 긍정적인 영향을 주는 선택을 해야 한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 32 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">32</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">말라리아와 주거 환경 · Malaria & Housing</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>왜 어떤 지역 사람들은 다른 지역 사람들보다 말라리아(malaria)에 더 자주 걸릴까? 산악 지역 사람들은 집을 지면 위로 높이 지어 올린다. 그들은 가축을 집 아래에 두고, 집 안에서 불을 피워 요리한다. 모기는 땅 가까이에서 날며, 사람보다 동물을 무는 것을 더 좋아하고, 연기로 가득한 산악인의 집 안에는 거의 들어가지 않는다. 반면, 저지대 사람들은 집을 땅 위에 바로 짓고, 가축은 집과 떨어진 곳에 두며, 밖에서 요리한다. 모기들은 지면 가까운 집에 쉽게 들어와, 가축이 근처에 없기 때문에 집 안의 사람을 문다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Why are people in a certain area suffering from malaria more often than others? Mountain people build their houses raised above the ground. They also keep their animals below the house and have their cooking fire inside the house. Mosquitoes fly close to the ground, preferring to bite animals instead of people and seldom enter the smoke-filled house of the mountain people. On the other hand, lowland people build their houses right on the ground, keeping their domestic animals away from the house and cook outside. Mosquitoes easily enter the ground-level houses and bite the people in their houses because there are no animals to attract them away.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">말라리아</div><div class="vocab-def">모기를 통해 전염되는 질병으로 고열과 피로를 일으키는 감염병</div></div>
+          <div class="vocab-item"><div class="vocab-word">산악 지역</div><div class="vocab-def">산이 많은 지역, 고도가 높은 곳</div></div>
+          <div class="vocab-item"><div class="vocab-word">평지 지역</div><div class="vocab-def">산이 없는 낮고 평평한 지역</div></div>
+          <div class="vocab-item"><div class="vocab-word">주거 방식</div><div class="vocab-def">사람들이 집을 짓고 사는 형태나 방법</div></div>
+          <div class="vocab-item"><div class="vocab-word">가축</div><div class="vocab-def">사람이 기르는 동물 (소, 염소, 닭 등)</div></div>
+          <div class="vocab-item"><div class="vocab-word">연기</div><div class="vocab-def">물질이 탈 때 생기는 기체로, 모기를 쫓는 효과가 있음</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">주거 환경과 생활 방식의 차이가 말라리아 감염률의 차이를 만든다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 33 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">33</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">수집의 교육적 가치 · Value of Collecting</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>수집은 아이들에게 새로운 세계를 열어줄 수 있다. 예를 들어, 우표를 모으는 것은 아이들에게 한 나라의 문화나 역사적 사건을 보여준다. 식물이나 동물 표본을 모으는 것은 자연 세계에 대해 가르쳐 준다. 또한 수집은 아이들이 일상생활에서 사용할 수 있는 기술을 배우는 기회를 제공한다. 인형, 만화책, 스티커 등과 같은 수집품을 가지고 놀면서, 아이들은 보물을 크기, 모양, 또는 색깔에 따라 분류할 수 있다. 자신의 수집품들 간의 관계를 생각하면서, 그들은 세상의 모든 것이 서로 연결되어 있음을 깨달을 수 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Collecting can open new worlds for children. Collecting stamps, for example, shows them cultures or historical events of a country. Plant or animal specimens teach them about the natural world. Collecting also gives children opportunities to learn skills that can be used every day. While playing with collections such as dolls, comic books, stickers, and so on, children can organize their treasures by size, shape, or color. Thinking about the relationships among their pieces, they may realize things in the world are connected with each other.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">수집</div><div class="vocab-def">어떤 주제나 관심사에 따라 물건을 모으는 활동</div></div>
+          <div class="vocab-item"><div class="vocab-word">우표</div><div class="vocab-def">국가에서 발행하는 우편 요금 표시용 종이로, 나라의 역사나 문화를 담고 있음</div></div>
+          <div class="vocab-item"><div class="vocab-word">표본</div><div class="vocab-def">관찰이나 연구를 위해 보존된 식물이나 동물의 실제 예시</div></div>
+          <div class="vocab-item"><div class="vocab-word">분류</div><div class="vocab-def">공통된 기준에 따라 사물이나 정보를 나누어 정리하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">관점</div><div class="vocab-def">사물이나 현상을 바라보는 생각의 방향 또는 시각</div></div>
+          <div class="vocab-item"><div class="vocab-word">연결성</div><div class="vocab-def">사물이나 현상들이 서로 관련되어 이어져 있는 성질</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">수집 활동은 아이들에게 학습적·인지적 성장을 가져다주는 유익한 경험이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 34 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">34</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">올바른 음식 선택 · Right Food Choices</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>나는 잘못된 음식을 먹고 있다는 것을 알고 있었다. 아침에는 단것, 점심에는 탄산음료와 감자칩, 저녁에는 두 번씩 먹곤 했다. 하지만 어떤 음식이 '올바른 음식'인지는 정말 몰랐다. 그냥 적게 먹어야 한다는 것만 알고 있었다. 그래서 가능한 한 적은 양만 먹었다. 당연히 체중은 줄었지만, 에너지가 거의 없었다. 건강 잡지를 읽으면서 나는 음식이 내 적이 아니라는 것을 배웠다. 단지 더 나은 선택을 해야 했던 것이다. 매일 아침에는 바나나, 시리얼, 무지방 우유를 먹고, 점심에는 구운 닭고기와 과일 한 조각, 저녁에는 통밀빵에 칠면조 샌드위치를 먹었다. 그 결과 에너지가 돌아왔고, 체중 감량도 계속되었다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>I knew I ate the wrong foods: sweets for breakfast, soda and chips for lunch and second helpings at dinner. I didn't really know what the right foods were. I just knew I needed to eat less. So I ate the smallest portions I could. Not surprisingly, I lost weight but I had so little energy. By reading health magazines I learned food wasn't my enemy. I just had to make better choices: a banana, cereal, and fat-free milk every morning; grilled chicken and a piece of fruit for lunch; and a turkey sandwich on whole wheat for dinner. My energy returned, and I continued to drop weight.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">올바른 음식</div><div class="vocab-def">몸에 좋은 영양소가 포함된 균형 잡힌 식사</div></div>
+          <div class="vocab-item"><div class="vocab-word">무지방 우유</div><div class="vocab-def">지방을 제거한 우유로, 칼로리는 낮지만 단백질과 칼슘은 유지됨</div></div>
+          <div class="vocab-item"><div class="vocab-word">구운 닭고기</div><div class="vocab-def">기름을 적게 사용해 단백질을 섭취할 수 있는 건강한 요리</div></div>
+          <div class="vocab-item"><div class="vocab-word">통밀빵</div><div class="vocab-def">흰밀가루 대신 통밀로 만든 빵으로, 섬유질이 많고 포만감을 줌</div></div>
+          <div class="vocab-item"><div class="vocab-word">선택</div><div class="vocab-def">여러 가지 중에서 더 나은 것을 고르는 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">체중 감량</div><div class="vocab-def">몸무게를 줄이는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">음식을 적게 먹는 것이 아니라, 올바른 음식을 선택하는 것이 건강과 체중 관리의 핵심이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 35 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">35</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">경기 침체와 대학 등록 · Recession & College</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>세계적인 경제적 어려움 속에서 많은 사람들이 일자리를 잃고, 그 결과 실업률이 높아지고 있다. 그러나 해고된 모든 근로자들이 집에 앉아 구인 광고를 보고 전화가 오기를 기다리고 있는 것은 아니다. 그들 중 일부는 새로운 직업을 준비하기 위해 학교로 돌아가고 있으며, 이로 인해 공립 대학들이 침체된 경제 속에서 드문 '밝은 소식'이 되고 있다. 실제로 미국의 몇몇 대학들은 올해 학생 등록 수가 두 자릿수로 증가했다고 보고하고 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>In the middle of global economic hardship, many people lose their jobs, pushing the unemployment rate higher. But not all of those fired workers are sitting at home, browsing the want ads and waiting for the phone to ring. Some are heading back to school to equip themselves for a new career, making public colleges and universities among the few bright spots in a poor economy. In fact, some universities in the States are reporting double-digit growth in student registrations this year.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">경제적 어려움</div><div class="vocab-def">경기 침체로 인해 사람들이 일자리를 잃거나 소득이 줄어드는 상황</div></div>
+          <div class="vocab-item"><div class="vocab-word">실업률</div><div class="vocab-def">일자리를 가지지 못한 사람들의 비율</div></div>
+          <div class="vocab-item"><div class="vocab-word">공립 대학</div><div class="vocab-def">정부의 지원으로 운영되는 대학</div></div>
+          <div class="vocab-item"><div class="vocab-word">등록 증가</div><div class="vocab-def">학생 수가 늘어나 학교에 등록하는 비율이 오르는 현상</div></div>
+          <div class="vocab-item"><div class="vocab-word">불황 속의 밝은 소식</div><div class="vocab-def">어려운 상황에서도 긍정적인 변화를 보여주는 일</div></div>
+          <div class="vocab-item"><div class="vocab-word">새로운 경력 준비</div><div class="vocab-def">기존 직업을 잃은 후 다른 분야에서 일하기 위해 공부하는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">경제 불황 속에서도 사람들이 새로운 직업을 위해 다시 공부하면서 대학 등록률이 증가하고 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 36 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">36</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">인간의 특성 · Human Characteristics</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>모든 동물과 마찬가지로, 우리는 본능적으로 불을 두려워한다. 그러나 우리는 자연적 두려움을 넘어설 수 있었고, 불을 이용해 포식자로부터 자신을 보호하고, 음식을 요리하며, 형태 없는 점토와 철을 도구로 변형시켰다. 또한 우리는 소, 돼지, 닭과 같은 야생 동물을 길들였고, 야생 벼, 밀, 채소를 재배하여 음식을 생산하고 저장하는 방법을 배웠다. 우리는 개와 고양이 같은 자연적 적들을 친구로 만들 수도 있었다. 의도성, 예견 능력, 자기 반응성, 자기 성찰성은 인간을 동물과 구분하는 특징이다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Like all animals, it is our natural instinct to be afraid of fire. However, we were able to go beyond our natural fears and we used fire to protect ourselves from predators, cook food and transform formless clay and iron into tools. We also learned to domesticate wild animals such as cows, pigs, and chickens and cultivate wild rice, wheat, and vegetables as a means of producing and storing food. Our intentionality, forethought, self-reactiveness and self-reflectiveness are what makes human beings different from animals.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">본능</div><div class="vocab-def">생물에게 타고난 자동적 행동이나 반응</div></div>
+          <div class="vocab-item"><div class="vocab-word">포식자</div><div class="vocab-def">다른 동물을 잡아먹고 살아가는 동물</div></div>
+          <div class="vocab-item"><div class="vocab-word">길들이다</div><div class="vocab-def">야생 동물을 인간에게 유익하도록 훈련하고 친근하게 만드는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">재배하다</div><div class="vocab-def">농작물을 심고 가꾸어 수확하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">의도성</div><div class="vocab-def">목표를 가지고 계획적으로 행동하는 성질</div></div>
+          <div class="vocab-item"><div class="vocab-word">자기 성찰성</div><div class="vocab-def">자신의 생각과 행동을 돌아보고 평가하는 능력</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">인간은 자연적 두려움을 극복하고, 의도적 사고와 자기 성찰을 통해 동물과 구분되는 문명을 발전시켰다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 37 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">37</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">결혼식과 언어 · Weddings & Language</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>우리 대부분, 남성과 여성 모두 결혼식을 좋아한다. 그러나 영어에서 나타나는 많은 증거는 결혼식이 한쪽에게 더 중요하다는 것을 시사한다. 여성은 결혼식을 소중하게 여기며, 결혼 후 1년 동안 신부로 불리지만, 남성은 결혼식 당일에만 신랑으로 불린다. 'bride(신부)'라는 단어는 bridal gown(웨딩드레스), bridesmaid(신부 들러리), bridal shower(결혼 전 파티), 심지어 bridegroom(신랑)에도 등장한다. 대부분의 남성과 여성 단어 쌍에서 사람들은 남성 단어를 먼저 쓰지만, 결혼에서는 신부와 신랑(bride and groom) 순서로 이야기한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Most of us, males and females alike, love weddings. However, a good deal of evidence in the English language implies that weddings are more important to one side than to the other. A woman cherishes the wedding and is considered a bride for a whole year, but a man is referred to as a groom only on the day of the wedding. The word 'bride' appears in bridal gown, bridesmaid, bridal shower, and even bridegroom. With most pairs of male and female words, people habitually put the male word first, but it is the bride and groom who are talked about, not the groom and bride.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">결혼식</div><div class="vocab-def">두 사람이 부부가 되는 것을 기념하는 의식</div></div>
+          <div class="vocab-item"><div class="vocab-word">신부</div><div class="vocab-def">결혼식에서 여성이 부르는 호칭, 결혼 후 일정 기간 동안 사용됨</div></div>
+          <div class="vocab-item"><div class="vocab-word">신랑</div><div class="vocab-def">결혼식에서 남성이 부르는 호칭, 결혼식 당일에만 사용됨</div></div>
+          <div class="vocab-item"><div class="vocab-word">단어 쌍</div><div class="vocab-def">남성과 여성 또는 두 개의 관련된 단어를 함께 사용하는 경우</div></div>
+          <div class="vocab-item"><div class="vocab-word">습관적 표현</div><div class="vocab-def">사회적 관습이나 전통에 따라 반복적으로 사용되는 말</div></div>
+          <div class="vocab-item"><div class="vocab-word">언어적 반영</div><div class="vocab-def">문화적 의미나 사회적 태도가 언어 표현에 드러나는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">영어 표현과 문화에서 결혼식은 여성에게 더 중요한 의미를 갖고 있으며, 언어에서도 그 중요성이 반영된다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 38 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">38</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">신용 관리 · Credit Management</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>신용은 단순한 플라스틱 카드 이상의 의미를 가진다. 신용카드는 재정 기록을 세우는 데 도움을 줄 수 있지만, 신용 자체는 은행이 당신에게 돈을 빌려주고 상환할 것이라는 신뢰로 정의할 수 있다. 제때 상환하는 신뢰할 수 있는 기록을 만들면 집, 자동차, 대학 교육 비용을 금융으로 마련할 때 낮은 이자율을 받을 수 있다. 아파트를 구하거나 심지어 취업을 하는 데도 신용 기록이 영향을 줄 수 있다. 지출을 통제하고 부채를 주의 깊게 관리할수록 장기적인 재정적 자유로 가는 길을 빨리 시작할 수 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Your credit is more than just the plastic card. While credit cards can play a role in establishing your financial record, credit by itself is better defined as a bank's trust in you to repay a loan. Creating a trustworthy record of on-time payments can help you get lower interest rates when you finance a house, a car, or a college education. Getting an apartment and even landing a job can be affected by your credit history. The sooner you can control your spending and keep careful control of your debt, the sooner you'll set out on the road to long-term financial freedom.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">신용</div><div class="vocab-def">은행이나 금융 기관이 돈을 빌려주고 상환할 것이라는 개인에 대한 신뢰</div></div>
+          <div class="vocab-item"><div class="vocab-word">재정 기록</div><div class="vocab-def">개인의 금융 거래와 상환 내역을 기록한 정보</div></div>
+          <div class="vocab-item"><div class="vocab-word">이자율</div><div class="vocab-def">빌린 돈에 대해 일정 기간 동안 지불해야 하는 비용의 비율</div></div>
+          <div class="vocab-item"><div class="vocab-word">연체</div><div class="vocab-def">정해진 기간 안에 돈을 갚지 못하는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">부채</div><div class="vocab-def">빌린 돈이나 갚아야 하는 금액</div></div>
+          <div class="vocab-item"><div class="vocab-word">재정적 자유</div><div class="vocab-def">빚과 금전적 압박 없이 원하는 생활을 할 수 있는 상태</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">신용 기록을 이해하고 관리하는 것이 재정적 안정과 장기적 자유를 얻는 핵심이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 39 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">39</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">사회적 기업 · Social Enterprise</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>사회적 기업은 전통적인 비영리 단체와 대비되는, 사업적인 형태로 등장했다. 사회적 기업은 주주나 소유주에게 이익을 돌려줘야 한다는 필요성에 의해 움직이지 않는다. 대신, 이익을 사업에 다시 투자하거나 지역사회에 투자하며 주로 사회적 목표를 달성한다. 예를 들어, 다른 고용주에게 매력적이지 않은 사람들, 장애인 등을 고용할 수 있다. 또한, 다른 기업에게 매력적이지 않은 지역, 예를 들어 농촌 지역에서 사업을 운영할 수도 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Social enterprise has emerged as a businesslike contrast to the traditional nonprofit organization. Social enterprises are not driven by the need to benefit shareholders and owners. Instead, they put their profits back into their business or into the community for primarily social objectives. They may employ people who are not attractive to other employers, such as people with disabilities. They may operate in places which are not attractive to other businesses such as rural areas.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">사회적 기업</div><div class="vocab-def">이익을 사회적 목적에 재투자하며 운영되는 기업</div></div>
+          <div class="vocab-item"><div class="vocab-word">비영리 단체</div><div class="vocab-def">이익을 구성원에게 배분하지 않고 사회적 목적을 위해 운영되는 조직</div></div>
+          <div class="vocab-item"><div class="vocab-word">사회적 목표</div><div class="vocab-def">공동체와 사회의 복지를 증진하기 위해 추구하는 목적</div></div>
+          <div class="vocab-item"><div class="vocab-word">재투자</div><div class="vocab-def">벌어들인 이익을 사업이나 사회적 목적에 다시 투자하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">고용 취약층</div><div class="vocab-def">일반 기업에서 쉽게 고용되지 않는 사람들 (장애인 등)</div></div>
+          <div class="vocab-item"><div class="vocab-word">농촌 지역</div><div class="vocab-def">도시가 아닌 시골 지역, 경제적·사회적 기회가 적은 곳</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">사회적 기업은 이익을 사회적 목표에 재투자하며 전통적 비영리 단체와는 다른 방식으로 사회적 가치를 창출한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 40 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">40</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">영화 특수 효과 · Movie Special Effects</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>영화가 여름에 촬영되었는데도 겨울을 배경으로 하는 장면을 본 적이 있는가? 이 질문에 대한 답은 바로 특수 효과이다. 특수 효과는 영화를 더 현실적으로 보이게 만드는 데 도움을 준다. 예를 들어, 헐리우드에서는 눈을 기계로 만들어 겨울인 것처럼 보이게 한다. 하지만 관객들은 영화 속 눈이 실제 눈이 아니라는 것을 전혀 알지 못한다. 1946년 크리스마스 클래식 영화 Wonderful Life는 특수 효과로 만든 눈을 보여준다. 사실 이 영화는 여름에 촬영되었다. 헐리우드는 비가 내리기를 기다리는 대신 스스로 비를 만들어 낸다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Have you ever wondered how movies set in the winter can be filmed in the summer? The answer to this question is special effects. Special effects help make the movies seem more realistic. As an example, snow is made by machines to create the illusion of winter in Hollywood. However, the viewers have no idea that the snow in the movie isn't real. The 1946 holiday classic film, Wonderful Life, shows snow produced with special effects. The movie was actually filmed in the summer. Rather than waiting around for the rain to fall, Hollywood creates its own.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">특수 효과</div><div class="vocab-def">영화나 공연에서 현실과 다른 장면을 만들어 내는 기술</div></div>
+          <div class="vocab-item"><div class="vocab-word">현실감</div><div class="vocab-def">실제 상황처럼 느껴지도록 만드는 느낌</div></div>
+          <div class="vocab-item"><div class="vocab-word">눈 기계</div><div class="vocab-def">영화에서 인공적으로 눈을 만들어 내는 장치</div></div>
+          <div class="vocab-item"><div class="vocab-word">관객</div><div class="vocab-def">영화나 공연을 보는 사람들</div></div>
+          <div class="vocab-item"><div class="vocab-word">날씨 효과</div><div class="vocab-def">영화에서 비, 눈, 바람 등 자연 현상을 연출하는 방법</div></div>
+          <div class="vocab-item"><div class="vocab-word">촬영</div><div class="vocab-def">카메라로 영상이나 사진을 찍는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">특수 효과는 계절과 날씨 조건에 관계없이 영화 장면을 현실감 있게 만드는 기술이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 41 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">41</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">웃음과 통증 · Laughter & Pain</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>웃음과 통증 사이에 명확한 연관성을 보여주는 연구는 없지만, 많은 환자들은 크게 웃은 후 통증이 줄었다고 보고했다. 일부 의사들은 이러한 감소가 혈액에서 생성되는 화학물질과 관련이 있을 수 있다고 주장한다. 또한 환자들은 근육이 더 이완되어서, 혹은 잠시 통증을 잊기 때문에 통증이 덜 느껴질 수도 있다. 진실이 무엇이든, "광대는 아스피린과 같다"라는 그라우초 형제의 주장에 동의하는 사람들이 많다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Although no studies have been able to show a clear link between laughter and pain, many patients have reported a decrease in pain after a good laugh. Some doctors claim the decrease could be linked to chemicals produced in the blood. Or patients might also feel less pain because their muscles are more relaxed, or they simply forget their pain for a while. Whatever the truth may be, there are many people who would agree with the Groucho brothers' claim that "A clown is like an aspirin."</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">통증</div><div class="vocab-def">신체가 느끼는 아픔이나 불편한 감각</div></div>
+          <div class="vocab-item"><div class="vocab-word">화학물질</div><div class="vocab-def">생체 내에서 작용하여 특정 효과를 나타내는 물질</div></div>
+          <div class="vocab-item"><div class="vocab-word">근육 이완</div><div class="vocab-def">근육이 긴장하지 않고 편안하게 풀어진 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">연관성</div><div class="vocab-def">두 가지 이상의 사물이나 현상이 서로 관련되어 있는 정도</div></div>
+          <div class="vocab-item"><div class="vocab-word">심리적 효과</div><div class="vocab-def">마음이나 감정에 영향을 주는 작용</div></div>
+          <div class="vocab-item"><div class="vocab-word">신체적 효과</div><div class="vocab-def">신체 기능이나 상태에 영향을 주는 작용</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">웃음은 통증 완화에 도움을 줄 수 있으며, 심리적·신체적 효과가 있을 수 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 42 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">42</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">재택근무의 단점 · Working from Home</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>재택근무를 할 때, 집은 더 이상 당신의 성이 아니다. 집은 귀찮은 고객들의 전화를 받는 장소가 되고, 종이 더미로 어질러지는 곳이 된다. 당신은 고객이나 손님을 집으로 들일 수도 있다. 당신의 가족, 반려동물, 생활 방식, 심지어 더러운 빨래까지도 낯선 사람들에게 보일 수 있다. 하지만 이런 사생활 상실은 단지 하나의 결과일 뿐이다. 공간 일부도 잃을 수 있다. 사업을 시작하기 전에는 가족이 집 전체를 사용했지만, 이제는 한두 개의 방을 사업 용도로 사용해야 한다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Your house is no longer your castle when you work at home. It becomes the place where you get calls from annoying clients and where you make a mess with piles of paper. You may be bringing clients or customers into your home. Your family, your pets, your lifestyle, and even your dirty laundry may be visible to strangers. However, giving up privacy like this is just one consequence. You may also lose some of your space. Before starting the business, your family used the whole house. Now you have to use a room or two for business.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">재택근무</div><div class="vocab-def">집에서 업무를 수행하는 근무 형태</div></div>
+          <div class="vocab-item"><div class="vocab-word">사생활</div><div class="vocab-def">다른 사람에게 드러나지 않고 개인이 자유롭게 누릴 수 있는 생활</div></div>
+          <div class="vocab-item"><div class="vocab-word">공간</div><div class="vocab-def">집 안에서 특정 용도로 사용할 수 있는 장소나 영역</div></div>
+          <div class="vocab-item"><div class="vocab-word">고객</div><div class="vocab-def">상품이나 서비스를 구매하거나 이용하는 사람</div></div>
+          <div class="vocab-item"><div class="vocab-word">생활 방식</div><div class="vocab-def">개인이나 가족이 일상생활을 영위하는 방식</div></div>
+          <div class="vocab-item"><div class="vocab-word">결과</div><div class="vocab-def">어떤 행동이나 상황이 가져오는 결말이나 영향</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">재택근무는 사생활과 공간의 제한이라는 새로운 문제를 가져올 수 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 43 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">43</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">광고 효과 측정 · Measuring Ad Effectiveness</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>광고에 많은 시간, 노력, 그리고 돈을 쏟는다. 물론, 그 광고가 얼마나 효과적인지 알고 싶어 한다. 한 가지 확실한 방법은 광고 캠페인 전과 후의 수입을 추적하는 것이다. 수입이 꾸준히 증가한다면, 이는 광고가 효과를 발휘하고 있다는 뜻이다. 때로는 더 구체적인 증거가 필요할 수도 있다. 신문 광고에 할인 쿠폰을 넣을 수 있다. 반환된 쿠폰의 수를 세면 광고 효과를 상세히 추적할 수 있다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>You put a lot of time, effort, and money into advertising. Of course, you want to know just how effective that advertising is. One sure way would be to track your income before and after the advertising campaign. If it is steadily increasing, it means that your advertising is paying off. Sometimes, you may want more specific evidence. You can place discount coupons in your newspaper ads. By counting the number of returned coupons, you can track the results in detail.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">광고 캠페인</div><div class="vocab-def">특정 목적을 위해 조직적으로 진행하는 광고 활동</div></div>
+          <div class="vocab-item"><div class="vocab-word">효과</div><div class="vocab-def">어떤 행동이나 방법으로 인해 나타나는 결과나 영향</div></div>
+          <div class="vocab-item"><div class="vocab-word">수입</div><div class="vocab-def">일정 기간 동안 개인이나 기업이 얻는 금전적 이익</div></div>
+          <div class="vocab-item"><div class="vocab-word">쿠폰</div><div class="vocab-def">할인이나 서비스를 받을 수 있도록 발행되는 증서</div></div>
+          <div class="vocab-item"><div class="vocab-word">추적</div><div class="vocab-def">결과나 변화를 지속적으로 확인하고 기록하는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">구체적인 증거</div><div class="vocab-def">명확하게 확인할 수 있는 사실이나 자료</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">광고 효과를 측정하는 방법에는 수입 변화 추적과 쿠폰 활용이 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 44 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">44</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">도시와 면역력 · City Life & Immunity</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>우리는 종종 도시 생활이 과밀과 오염 때문에 건강에 좋지 않다고 생각한다. 그러나 최근 연구에 따르면, 조상들이 도시 출신인지 시골 출신인지가 감염에 대한 저항력에 영향을 줄 수 있다고 한다. 붐비는 도시에 살던 사람들은 생존을 위해 면역력을 발달시켜야 했다. 도시에서는 사람들이 훨씬 밀접하게 섞여 살기 때문에, 시골에 사는 것보다 질병과 감염에 노출될 가능성이 더 높았다. 수세기 동안 질병에 노출된 경험은 사람들의 유전자 속에 더 큰 저항력을 형성하게 했다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>We often think of city living as unhealthy due to overcrowding and pollution, especially in times when there are many diseases and infections going around. Yet recent research suggests that where your ancestors came from, whether it was the city or the countryside, could affect your resistance to infections. People in crowded cities had to develop an immunity just to survive. Because in towns and cities people intermingled far more closely, there was a higher chance of being exposed to diseases and infections than living in the country. Centuries of exposure to diseases has led to a greater resistance building up in people's genes.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">과밀</div><div class="vocab-def">일정 공간에 많은 사람들이 밀집해 있는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">오염</div><div class="vocab-def">공기, 물, 토양 등이 해로운 물질로 더러워진 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">감염</div><div class="vocab-def">병원균이 몸 안으로 들어와 병을 일으키는 현상</div></div>
+          <div class="vocab-item"><div class="vocab-word">저항력</div><div class="vocab-def">병이나 외부 자극에 대해 몸이 견디고 막아내는 능력</div></div>
+          <div class="vocab-item"><div class="vocab-word">면역력</div><div class="vocab-def">특정 질병에 걸리지 않거나 병을 이겨낼 수 있는 몸의 능력</div></div>
+          <div class="vocab-item"><div class="vocab-word">유전자</div><div class="vocab-def">생물의 특징이나 성질을 결정하는 DNA 단위</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">조상들의 생활 환경이 현대인의 질병 저항력과 면역력에 영향을 줄 수 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 45 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">45</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">상실과 성장 · Loss & Growth</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>상실은 고통스럽다. 우리가 잃은 것에 대해 슬퍼하는 것은 자연스러운 일이다. 그리고 상실로 생긴 공백을 메우는 데는 시간이 걸린다. 공백이 클수록 메우는 데 더 오랜 시간이 걸린다. 하지만 어느 순간 우리는 고통스러운 감정을 제쳐두고 삶을 이어가야 한다. 이는 상실을 무시하거나 잊으라는 뜻이 아니라, 삶이 우리가 존중해야 할 선물임을 인식하라는 뜻이다. 우리는 상실에서 배움을 얻고 그것을 자신의 일부로 받아들인 뒤 앞으로 나아갈 때, 잃은 것 또한 존중하게 된다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Loss is painful. It's natural for us to grieve over things we've lost. And it takes time to fill the hole left by loss. The larger the hole, the longer it takes to fill it. At some point, though, we need to put painful feelings aside so that we can get on with the business of living. This doesn't mean ignoring or forgetting our loss, but rather, recognizing that life is a gift that we have a responsibility to honor. We honor what we have lost as well when we learn from our loss, take it into who we are, and move on.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">상실</div><div class="vocab-def">소중한 것을 잃는 일</div></div>
+          <div class="vocab-item"><div class="vocab-word">슬픔</div><div class="vocab-def">상실이나 불행으로 인해 느끼는 마음의 고통</div></div>
+          <div class="vocab-item"><div class="vocab-word">공백</div><div class="vocab-def">상실로 인해 생긴 마음 속의 빈 자리</div></div>
+          <div class="vocab-item"><div class="vocab-word">존중</div><div class="vocab-def">소중한 것을 귀하게 여기고 소중히 대하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">배움</div><div class="vocab-def">경험이나 사건을 통해 지식이나 깨달음을 얻는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">성장</div><div class="vocab-def">경험을 통해 마음이나 능력이 발전하는 과정</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">상실을 경험한 후에도 삶을 이어가면서 상실로부터 배우고 성장하는 것이 중요하다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 46 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">46</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">생물학적 시계 · Biological Clock</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>새들은 그것을 한다. 벌들도 그것을 한다. 심지어 남조류(청록색 박테리아)도 그것을 한다 — 생물학적 시계 덕분에 시간 감각을 가지며, 이 시계는 이동, 수분 활동, 박테리아가 하는 모든 일을 촉발한다. 더 놀라운 점은 우리 몸도 이 시계를 따른다는 것이다. 좋은 밤잠을 자는 능력, 혈압, 운동 중 지구력 — 거의 모든 생물학적 과정이 매일 혹은 계절별 리듬을 따른다. 예를 들어, 충치를 오후에 치료하면, 치과 마취의 통증 완화 효과가 오전보다 오후에 더 오래 지속된다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Birds do it. Bees do it. Even blue-green bacteria do it―tell time thanks to a biological clock that helps trigger migration, pollination, and all the things bacteria do. What's even more surprising is that your body follows the clock, too. Your ability to get a good night's sleep, your blood pressure, and your stamina during exercise―just about every biological process sticks to some kind of daily or seasonal rhythm. For instance, have a cavity filled in the afternoon, because the pain-killing effect of dental anaesthesia lasts longer in the afternoon than it does in the morning.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">생물학적 시계</div><div class="vocab-def">생물체 내부에서 시간에 따라 생리적 변화를 조절하는 체계</div></div>
+          <div class="vocab-item"><div class="vocab-word">이동</div><div class="vocab-def">동물이 특정 계절이나 환경 변화에 따라 장소를 바꾸어 움직이는 것</div></div>
+          <div class="vocab-item"><div class="vocab-word">수분 활동</div><div class="vocab-def">꽃가루를 옮기는 과정으로, 식물의 번식에 중요한 역할</div></div>
+          <div class="vocab-item"><div class="vocab-word">리듬</div><div class="vocab-def">일정한 주기로 반복되는 패턴이나 변화</div></div>
+          <div class="vocab-item"><div class="vocab-word">지구력</div><div class="vocab-def">오랜 시간 동안 신체적 활동을 지속할 수 있는 능력</div></div>
+          <div class="vocab-item"><div class="vocab-word">마취</div><div class="vocab-def">통증을 느끼지 않도록 신체 일부나 전체를 감각이 둔화되게 하는 의료 행위</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">우리 몸과 자연의 생물들은 생물학적 시계에 따라 움직이며, 이를 활용하면 건강을 개선할 수 있다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 47 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">47</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">사막의 기온 · Desert Temperature</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>사막에 가본 적이 있는가? 구름을 많이 보았는가? 일반적으로 사막에는 구름이 거의 없다. 공기 덩어리(기단)가 사막에 도달할 때쯤이면 대부분의 수분을 잃었기 때문에, 구름이 거의 형성되지 않는다. 사막에는 햇빛을 가릴 구름이 거의 없어서, 햇빛이 이미 건조한 땅 위로 가차 없이 내리쬐며 사막을 유지하게 한다. 사막 위의 구름 부족은 낮 동안 기온이 매우 높아지는 이유를 설명해 준다. 하지만 이는 사막이 밤에 상당히 시원해지는 이유도 설명해 준다. 열을 가두는 구름의 담요가 없으면, 데워진 공기는 대기 속으로 매우 빨리 빠져나가고 사막은 급격히 식는다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Have you ever been to a desert? Did you see many clouds? Generally speaking, there are few clouds in the desert. By the time air masses reach the desert, they have lost most of their moisture, so clouds rarely form. With few clouds to block sunlight, the sunlight beats down relentlessly on the already dry earth, baking it, drying it out, and keeping it the desert. The lack of clouds over deserts explains why temperatures get so hot during the day, but it also helps explain why deserts can get quite cool at night. Without a blanket of clouds to keep the heat contained, the heated air escapes very quickly into the atmosphere and the desert cools rapidly.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">사막</div><div class="vocab-def">강수량이 매우 적고 건조한 기후를 가진 지역</div></div>
+          <div class="vocab-item"><div class="vocab-word">기단</div><div class="vocab-def">비슷한 성질을 가진 대규모 공기 덩어리</div></div>
+          <div class="vocab-item"><div class="vocab-word">수분</div><div class="vocab-def">물이나 습기의 양</div></div>
+          <div class="vocab-item"><div class="vocab-word">구름</div><div class="vocab-def">대기 중의 수증기가 응결하여 형성된 물방울이나 얼음 결정</div></div>
+          <div class="vocab-item"><div class="vocab-word">기온</div><div class="vocab-def">대기의 온도</div></div>
+          <div class="vocab-item"><div class="vocab-word">대기</div><div class="vocab-def">지구를 둘러싼 공기의 층</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">사막의 낮과 밤 기온 차이는 구름의 유무와 공기 속 수분량에 의해 결정된다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 48 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">48</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">예의와 실천 · Courtesy & Practice</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>우리 모두의 마음 속에는 예의가 있다. 우리가 해야 할 일은 그것을 기르는 것이다. 이것은 자전거 타기와 조금 비슷하다. 한 번 배우면, 그 능력은 자연스러워서 계속 유지된다. 하지만 결코 자전거를 타지 않는다면, 그 선천적인 능력을 결코 사용할 수 없을 것이다. 라틴계 사람들이 친절하다는 말이 자주 나온다. 사람들이 멕시코나 라틴 아메리카를 방문하고 돌아올 때, 그들이 경험한 친절함을 항상 이야기한다. 라틴계 사람들은 본성적으로 그리고 관습상으로 예의가 바르다. 이것은 우리가 계속해서 우리 아이들에게 가르치고, 만나는 모든 사람에게 전달해야 할 것이다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>We all have courtesy in our hearts. All you have to do is cultivate it. It's a little like riding a bike: Once you learn, it stays with you because the ability is natural. If you never get on the bike, however, you will never make use of that innate ability. It is often said that Latinos are friendly people. When people come back from visiting Mexico or Latin America, they always comment on the friendliness they experienced. Latinos are courteous by nature and by custom. This is something we must continue to teach our children, and continue to pass on to everyone we meet.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">예의</div><div class="vocab-def">다른 사람을 존중하고 배려하는 마음과 행동</div></div>
+          <div class="vocab-item"><div class="vocab-word">기르다</div><div class="vocab-def">능력이나 습관을 발전시키고 유지하게 하다</div></div>
+          <div class="vocab-item"><div class="vocab-word">선천적 능력</div><div class="vocab-def">태어날 때부터 지닌 자연스러운 능력</div></div>
+          <div class="vocab-item"><div class="vocab-word">관습</div><div class="vocab-def">오랜 세월 동안 형성된 사회적 행동이나 규범</div></div>
+          <div class="vocab-item"><div class="vocab-word">친절</div><div class="vocab-def">다른 사람에게 상냥하고 배려하는 태도</div></div>
+          <div class="vocab-item"><div class="vocab-word">전달</div><div class="vocab-def">정보, 가치, 태도 등을 다른 사람에게 넘겨주는 것</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">예의는 선천적 능력이지만 연습과 교육을 통해 기르고 전파해야 한다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 49 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">49</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">전자책과 기억력 · E-books & Memory</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>전자책을 읽는 사람들은 읽은 내용을 흡수할 가능성이 낮다. 그 이유는 정보가 단순한 글꼴로 제공되기 때문이다. 이처럼 명확하고 읽기 쉬운 형식을 사용하는 기기는 뇌를 '게으르게' 만들어, 정보를 받아들이기 더 어렵게 한다고 연구는 말한다. 이 발견은 읽기 쉬움(legibility)이 사람들이 정보를 배우고 기억하는 것을 더 쉽게 만든다는 기존의 상식과는 반대이다. 특이한 글꼴이나 번진, 급하게 쓴 손글씨가 오히려 독자에게 더 잘 흡수된다. 연구에 따르면 이해하기 다소 어렵게 정보를 제시하면 학습 과정이 깊어지고 기억력 향상에도 도움이 된다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Readers using electronic books are less likely to absorb what they have read because the information is presented in simple fonts. Devices using such a clear, legible format encourage the brain to be 'lazy,' making it more difficult to take things on board, research suggests. The findings go against the conventional wisdom that legibility makes it easier for people to learn and remember information. Unusual fonts and smudged, hurried handwriting are more likely to be absorbed by the readers. The research suggests that introducing information superficially harder to understand deepens the process of learning and encourages better memorization.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">전자책</div><div class="vocab-def">컴퓨터나 전자 기기를 통해 읽는 책</div></div>
+          <div class="vocab-item"><div class="vocab-word">흡수하다</div><div class="vocab-def">정보를 이해하고 자신의 것으로 만들다</div></div>
+          <div class="vocab-item"><div class="vocab-word">글꼴</div><div class="vocab-def">문자의 모양과 스타일</div></div>
+          <div class="vocab-item"><div class="vocab-word">읽기 쉬움</div><div class="vocab-def">문자를 쉽게 읽을 수 있는 상태</div></div>
+          <div class="vocab-item"><div class="vocab-word">기억력</div><div class="vocab-def">정보를 저장하고 회상하는 능력</div></div>
+          <div class="vocab-item"><div class="vocab-word">학습 과정</div><div class="vocab-def">지식이나 기술을 배우고 이해하는 과정</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">읽기 쉬운 글꼴보다 약간 어렵게 제시된 정보가 학습과 기억에 더 효과적이다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+  <!-- 50 -->
+  <div class="passage-card">
+    <div class="card-header"><div class="card-num">50</div><div class="card-title-block"><div class="card-label">Passage</div><div class="card-theme">간단한 운동의 힘 · Power of Modest Exercise</div></div></div>
+    <div class="card-body">
+      <div class="ko-text"><p>전문가들은 몸을 단련하기 위해 일주일에 세 번, 20~30분 정도의 적당한 신체 활동만 필요하다고 말한다. 이것은 쉽게 할 수 있으며 헬스장에 갈 필요도 없다. 에스컬레이터 대신 계단을 오르는 것도 포함된다. 하루에 세 번, 동네 주변을 10분씩 빠르게 걷는 것도 일일 운동 요구량을 충족한다. 약간 땀을 흘리게 하는 즐거운 활동이라면 무엇이든 운동이다. 기억하라, 활동이 수행하기 쉽고, 일정에 맞추기 쉽고, 즐겁다면, 지속할 가능성이 더 높다.</p></div>
+      <div class="en-text"><div class="en-label">English</div><p>Experts say that you only need 20 to 30 minutes of modest physical activity three times a week to shape up your body. You can do it easily and you don't need to go to the gym. Climbing the stairs instead of riding the escalator counts. Briskly walking 10 minutes around the neighborhood, three times a day, satisfies your daily exercise requirement. Anything you do with pleasure that works up even a light sweat is exercise. Remember, if an activity is easy to perform, easy to fit into your schedule, and easy to love, you're more likely to stick with it.</p></div>
+      <div class="vocab-section">
+        <div class="vocab-label">핵심 어휘 · Key Vocabulary</div>
+        <div class="vocab-grid">
+          <div class="vocab-item"><div class="vocab-word">신체 활동</div><div class="vocab-def">몸을 움직이는 모든 활동</div></div>
+          <div class="vocab-item"><div class="vocab-word">적당한</div><div class="vocab-def">지나치지 않고 알맞은 정도의</div></div>
+          <div class="vocab-item"><div class="vocab-word">단련하다</div><div class="vocab-def">몸을 건강하고 튼튼하게 만들다</div></div>
+          <div class="vocab-item"><div class="vocab-word">운동 요구량</div><div class="vocab-def">건강을 유지하기 위해 필요한 일일 또는 주간 운동 시간</div></div>
+          <div class="vocab-item"><div class="vocab-word">지속하다</div><div class="vocab-def">오랫동안 꾸준히 하다</div></div>
+          <div class="vocab-item"><div class="vocab-word">일정</div><div class="vocab-def">정해진 시간이나 계획에 따른 활동 순서</div></div>
+        </div>
+      </div>
+      <div class="main-idea"><div class="main-idea-icon">💡</div><div><div class="main-idea-label">Main Idea · 주제</div><div class="main-idea-text">짧고 즐거운 운동도 규칙적으로 하면 건강과 체력에 충분히 도움이 된다.</div></div></div>
+      <div class="reading-log"><div class="log-box">1회독 <span>___월 ___일</span></div><div class="log-box">2회독 <span>___월 ___일</span></div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── BACK COVER ── -->
+<div class="back-cover">
+  <div class="logo">PLA</div>
+  <p>Phillips Leaders Academy<br>285 Gosanhu-ro, Seo-gu, Incheon<br>서부 제2711호 · Designed by Dave Shin</p>
+  <p style="margin-top:20px;font-size:10px;">All rights reserved. No part of this publication may be reproduced without prior written permission.</p>
+</div>
+
+</body>
+</html>
